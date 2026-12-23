@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="description" content="先选专业，再选科目：背多分只为你的期末复习范围出题。8 大专业方向、16 门科目，同一套 10 题循环、三套学习方案。">
+  <title>选专业 · 背多分</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/majors.css">
+</head>
+<body class="mj-body">
+  <a class="skip-link" href="#mj-main">跳到选专业</a>
+
+  <header class="mj-top">
+    <div class="mj-top-inner">
+      <a class="mj-brand" href="/" aria-label="背多分首页">
+        <img class="mj-brand-mark" src="/assets/hippo.svg" width="48" height="48" alt="">
+        <span class="mj-brand-copy">
+          <strong>背多分</strong>
+          <small>专业定向复习</small>
+        </span>
+      </a>
+      <nav class="mj-top-nav" aria-label="学习台导航">
+        <a href="/">首页</a>
+        <a href="/game/" data-target-nav="game">海马冲刺营</a>
+        <a href="/lite/" data-target-nav="lite">极速刷题</a>
+        <a href="/studio/" data-target-nav="studio">笔记工作站</a>
+        <a href="/docs/">开发文档</a>
+      </nav>
+      <a class="mj-back" id="mj-back-link" href="/game/">← 返回学习台</a>
+    </div>
+  </header>
+
+  <main class="mj-main" id="mj-main">
+    <section class="mj-hero" aria-labelledby="mj-title">
+      <div class="mj-hero-copy">
+        <p class="mj-eyebrow">PICK YOUR MAJOR · 先定范围，再开背</p>
+        <h1 id="mj-title">你的专业，<br><em>背的都对题。</em></h1>
+        <p class="mj-lead">
+          期末周的脑子容量有限，别把时间花在背错科上。选一个专业方向、勾上要考的科目，海马冲刺营、极速刷题和笔记工作站就只围着你的范围转。
+        </p>
+        <div class="mj-hero-facts" aria-label="范围设置说明">
+          <span class="mj-fact"><b>8</b> 大专业方向</span>
+          <span class="mj-fact"><b>16</b> 门科目</span>
+          <span class="mj-fact"><b>3</b> 条学习路线</span>
+          <span class="mj-fact mj-fact-soft">随时可换 · 本地保存</span>
+        </div>
+      </div>
+
+      <div class="mj-hero-art" aria-hidden="true">
+        <div class="mj-ticket">
+          <div class="mj-ticket-top">
+            <span>期末周 · 复习通行证</span>
+            <span>NO. 01 / 03</span>
+          </div>
+          <div class="mj-ticket-main">
+            <p class="mj-ticket-kicker">YOUR STUDY SCOPE</p>
+            <strong class="mj-ticket-major" id="mj-hero-major">还没选专业</strong>
+            <p class="mj-ticket-subjects" id="mj-hero-subjects">选好专业，只给你需要的科目出题。</p>
+          </div>
+          <div class="mj-ticket-bottom">
+            <span>10 题一组</span>
+            <span>错题回炉</span>
+            <span>全对才过</span>
+          </div>
+          <img class="mj-ticket-hippo" src="/assets/hippo.svg" width="112" height="112" alt="">
+          <span class="mj-ticket-stamp">只背你的</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="mj-current" id="mj-current"></div>
+
+    <div class="mj-layout">
+      <section class="mj-majors" aria-labelledby="mj-majors-title">
+        <div class="mj-sec-head">
+          <span class="mj-step" aria-hidden="true">1</span>
+          <div class="mj-sec-copy">
+            <p class="mj-sec-kicker">STEP ONE · 选专业</p>
+            <h2 id="mj-majors-title">先选你的专业方向</h2>
+            <p>八个方向里挑一个最接近你期末考表的。选完还能在下一步只留其中一两门。</p>
+          </div>
+          <span class="mj-sec-note" id="mj-major-count" aria-live="polite">8 个方向</span>
+        </div>
+        <div class="mj-grid" id="mj-grid"></div>
+        <p class="mj-under-grid">
+          不是这些专业？完全没问题——你的自建笔记和「待归类」笔记始终保留，不会被范围藏起来。
+          <button class="mj-inline-link" id="mj-skip-bottom" type="button">先不选，直接看全部示例 →</button>
+        </p>
+      </section>
+
+      <aside class="mj-picker" id="mj-picker" aria-labelledby="mj-picker-title" aria-label="选择复习科目">
+        <div class="mj-picker-inner" id="mj-picker-inner"></div>
+      </aside>
+    </div>
+
+    <section class="mj-how" aria-labelledby="mj-how-title">
+      <div class="mj-how-head">
+        <p class="mj-sec-kicker">ONE SCOPE · THREE WAYS</p>
+        <h2 id="mj-how-title">选一次，三个学习台都认这个范围。</h2>
+      </div>
+      <div class="mj-how-grid">
+        <article class="mj-how-card mj-how-game">
+          <span class="mj-how-icon" aria-hidden="true">🐴</span>
+          <h3>海马冲刺营</h3>
+          <p>每天一组 10 题，有 XP、等级、连击和成就。游戏感最强，适合想把背书变成每日习惯的你。</p>
+          <a href="/game/" data-target-nav="game">去游戏版 →</a>
+        </article>
+        <article class="mj-how-card mj-how-lite">
+          <span class="mj-how-icon" aria-hidden="true">⚡</span>
+          <h3>极速刷题</h3>
+          <p>去游戏化、低干扰：打开就抽题，填空和简答自评。适合图书馆里只想安静刷题的十分钟。</p>
+          <a href="/lite/" data-target-nav="lite">去极速版 →</a>
+        </article>
+        <article class="mj-how-card mj-how-studio">
+          <span class="mj-how-icon" aria-hidden="true">🪄</span>
+          <h3>笔记工作站</h3>
+          <p>把照片和文字整理成笔记，用电子笔圈重点，再保存并编译成考点。范围只显示你选的科目。</p>
+          <a href="/studio/" data-target-nav="studio">去笔记工坊 →</a>
+        </article>
+      </div>
+    </section>
+
+    <footer class="mj-foot">
+      <span>背多分 · 专业定向复习</span>
+      <span>笔记、范围和复习进度只保存在这台设备的浏览器里。 <a href="/docs/">开发文档</a></span>
+    </footer>
+  </main>
+
+  <div class="mj-backdrop" id="mj-backdrop" hidden></div>
+  <div class="mj-dock" id="mj-dock"></div>
+
+  <script type="module" src="/js/majors.js"></script>
+</body>
+</html>

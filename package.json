@@ -1,0 +1,16 @@
+{
+  "name": "beiduofen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "背多分 · 期末周背书本：拍照成笔记、游戏化 10 题错题回流、纯享刷题三套可运行方案",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test tests/core.test.mjs tests/ai-server.test.mjs",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "build:docs": "python scripts/build_docs.py"
+  }
+}

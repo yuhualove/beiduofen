@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="背多分 · 期末周背书系统开发文档与验收报告">
+  <title>验收报告 · 背多分</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body class="doc-body">
+  <a class="skip-link" href="#doc-content">跳到正文</a>
+  <header class="doc-top">
+    <div class="doc-top-inner">
+      <a class="doc-brand" href="/" aria-label="背多分首页">
+        <img src="/assets/hippo.svg" alt="" width="44" height="44">
+        <span><strong>背多分</strong><small>DEVELOPMENT DOCS</small></span>
+      </a>
+      <nav class="doc-route" aria-label="站点导航">
+        <a href="/">首页</a><a href="/lite/">极速模式</a><a href="/game/">海马冲刺营</a><a href="/studio/">笔记工作站</a><a href="/docs/" class="is-active" aria-current="page">开发文档</a>
+      </nav>
+      <div class="doc-actions">
+        <a class="doc-action" href="/docs/acceptance.html">验收报告</a>
+        <a class="doc-action doc-action-primary" href="%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A.md" download>↓ 下载 Markdown</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-toc" aria-label="本页目录">
+      <p class="doc-toc-title">本页目录 <span>ON THIS PAGE</span></p>
+      <div class="toc">
+<ul>
+<li><a href="#交付内容">1. 交付内容</a><ul>
+<li><a href="#开发文档一致性">1.1 开发文档一致性</a></li>
+</ul>
+</li>
+<li><a href="#自动测试结果">2. 自动测试结果</a><ul>
+<li><a href="#node-单元-接口测试">2.1 Node 单元 / 接口测试</a></li>
+<li><a href="#浏览器端到端-真实-chrome-由-playwright-驱动">2.2 浏览器端到端（真实 Chrome，由 Playwright 驱动）</a></li>
+<li><a href="#响应式与可访问性探针">2.3 响应式与可访问性探针</a></li>
+</ul>
+</li>
+<li><a href="#关键回归证据">3. 关键回归证据</a></li>
+<li><a href="#截图索引-qa">4. 截图索引（qa/）</a></li>
+<li><a href="#未覆盖项与已知边界">5. 未覆盖项与已知边界</a></li>
+<li><a href="#复现方式">6. 复现方式</a></li>
+</ul>
+</div>
+
+    </aside>
+
+    <main class="doc-paper" id="doc-content">
+      <header class="doc-hero doc-hero-qa">
+        <p class="doc-kicker">BEIDUOFEN · QA RECEIPT</p>
+        <h1>验收报告 · 背多分 v1.0</h1>
+        <p class="doc-lead">真的跑过的测试、真的看过的截图，以及还没做的事。</p>
+        <div class="doc-meta"><span>v1.0 · 可运行原型</span><span>2026-12-22</span><span>单元 / 服务 / 端到端 / 响应式</span></div>
+      </header>
+      <article class="doc-article">
+<ul>
+<li><strong>验收日期</strong>：2026-12-22</li>
+<li><strong>验收环境</strong>：Windows；Node.js v26.4.0；npm 11.17.0；Python 3.12；Playwright + Chrome；本地服务 <code>http://127.0.0.1:4173</code></li>
+<li><strong>结论</strong>：<strong>通过</strong>。三套可运行方案和 <code>/majors/</code> 专业范围页全部可访问；单元测试 30 / 30 通过；四条浏览器端到端链路通过；手机、平板、桌面布局探针无横向溢出、无脚本错误；文档站可以生成并访问。</li>
+</ul>
+<blockquote>
+<p>本报告只记录实际执行过的检查。没有配置真实 AI 服务密钥，因此真实大模型的文案质量未验收；只验证了 AI 请求组装、密钥不出服务端、失败降级和本地格式化的完整链路。</p>
+</blockquote>
+<hr />
+<h2 id="交付内容">1. 交付内容</h2>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>地址</th>
+<th>定位</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>海马冲刺营（推荐）</td>
+<td><code>/game/</code></td>
+<td>游戏化：每日任务、XP、等级、连续达标、学习路径、错题本、成就</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>极速刷题</td>
+<td><code>/lite/</code></td>
+<td>打开就背：去游戏化，只保留「填空 / 简答自评 → 错题回炉」</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>笔记工作站</td>
+<td><code>/studio/</code></td>
+<td>照片 OCR / 文字整理 → 编辑笔记 → 电子笔批注 → 保存并生成考点 → 开题组</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>专业范围选择</td>
+<td><code>/majors/</code></td>
+<td>8 个专业方向 × 16 门科目，选完三端共用同一范围；按需载入 13 篇新笔记</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table></div>
+<p>另外提供：</p>
+<ul>
+<li><code>/</code>：三方案对比与入口的落地页；</li>
+<li><code>/majors/</code>：专业 / 科目范围选择，可从三个学习台的范围条直达；</li>
+<li><code>/docs/</code>：从 Markdown 生成的可浏览开发文档站；</li>
+<li><code>/docs/acceptance.html</code>：本验收报告。</li>
+</ul>
+<h3 id="开发文档一致性">1.1 开发文档一致性</h3>
+<p>编写完成后把文档与实现逐项核对，并修正了初稿中与代码不一致的旧设计：状态机（<code>pending / retryQueue / current</code> 与 <code>cleared</code> 布尔值）、选择与计分函数签名、错题回炉规则、真实数据存储结构、实际目录树、色板变量、笔记照片数量上限、测试命令与文档路由。之后补充了专业范围页的 2.5 节、数据字段（<code>profile</code> / <code>majorsLoaded</code>）、<code>core/majors.js</code> API、A13 验收项与路线图。<code>docs/开发文档.md</code> 与当前代码一一对应。</p>
+<hr />
+<h2 id="自动测试结果">2. 自动测试结果</h2>
+<h3 id="node-单元-接口测试">2.1 Node 单元 / 接口测试</h3>
+<pre><code class="language-text">npm test
+node --test tests/core.test.mjs tests/ai-server.test.mjs
+
+ℹ tests 30
+ℹ pass 30
+ℹ fail 0
+</code></pre>
+<p><code>tests/core.test.mjs</code> 覆盖：</p>
+<ul>
+<li>编译器：定义题、概念填空、关键词填空；ID 稳定且唯一；三篇种子笔记生成 27 个考点、每个考点至少两种问法。</li>
+<li>判分：归一化、同义词、简答自评不按字数判分。</li>
+<li>选题与队列：一组 10 个不同考点；到期优先；错题回炉只选未清空题位；首次答对才升记忆盒，回炉答对只清空不升盒；全对奖励；幂等与恢复。</li>
+<li>每日目标 / 连续达标：跨天、达标后只加一次、断签；每周活动不出现未来日期（回归测试）。</li>
+<li>存储：损坏数据备份、导入导出校验、删除笔记时清理进度与活动会话、笔记和笔迹持久化。</li>
+<li>成就与每日任务：进度来自真实数据。</li>
+<li>专业范围：8 个方向、16 门科目、13 篇新笔记，每篇 7 个原子；新增 91 个原子全部编译无 warning；按需载入、范围过滤、保留非预设学科自建笔记；切范围时放下未完成的活动题组、自动归档已完成题组。</li>
+</ul>
+<p><code>tests/ai-server.test.mjs</code> 覆盖：</p>
+<ul>
+<li>配置：只有同时存在 URL、Key 与模型名才把对应能力标为可用。</li>
+<li>Windows OCR：真实读取 <code>tests/ocr-probe.png</code>，修复中文空格，编译出考点。</li>
+<li>照片识别：AI 视觉路径（桩）、AI 失败自动回退 Windows OCR 并明确提示、<code>prefer=local</code> 强制只走本地、非 Windows 无 AI 时返回可读错误。</li>
+<li>验证与安全：伪 data URL、假图片、超大输入、错误 JSON、路径穿越、未知接口；API Key 不出现在响应里。</li>
+<li>文字整理：本地保守排版路径与 AI 路径（桩）、AI 失败回退。</li>
+</ul>
+<h3 id="浏览器端到端-真实-chrome-由-playwright-驱动">2.2 浏览器端到端（真实 Chrome，由 Playwright 驱动）</h3>
+<pre><code class="language-text">npm run test:e2e
+
+================ qa/test_lite_e2e.py ================     LITE E2E PASS
+================ qa/test_game_e2e.py ================     GAME E2E PASS
+================ qa/test_studio_e2e.py ================   STUDIO E2E PASS
+================ qa/test_scope_e2e.py ================    SCOPE E2E PASS
+
+四条浏览器端到端全部通过。
+</code></pre>
+<h4 id="极速版-游戏版共用的背书闭环-两套-ui-分别独立跑过">极速版 / 游戏版共用的背书闭环（两套 UI 分别独立跑过）</h4>
+<p>从<strong>新会话</strong>开始，不手改状态，只通过页面点击 / 输入完成：</p>
+<ul>
+<li>第 1 轮抽满 10 个考点，全是简答；故意答错 2 题，其余按正确方式作答。</li>
+<li>本轮结束显示「8 / 10 已清空，剩 2 题」。只从这 2 个题位开始第 2 轮，题目换成<strong>另一个问法</strong>（本轮为填空）；再答错 1 题。</li>
+<li>第 3 轮只考最后 1 题，同样换新问法；答对后全部清空，进入通关页。</li>
+<li>断言结果：共回答 13 次（10 → 2 → 1）；<code>firstTryCorrect = 8</code>（首次答对）；回炉答对 2 次；答错 3 次；没有考点在未清空前被移出题组；同一个考点的落盘 <code>variantId</code> 不重复。</li>
+<li>奖励：首次答对 +10 XP × 8，回炉答对 +6 XP × 2，全部清空 +20 XP，共 +112 XP。初始 640 XP → 752 XP；连续达标 4 → 5 天；<code>totalCompleted = 5</code>；每日 XP 132 / 30。经验值在通关时入账，<strong>归档不会重复加 XP</strong>。</li>
+<li>持久化：极速版在首题刷新页面，<code>activeSession</code>、题位与当前题都能恢复，继续完成后结果一致。</li>
+<li>运行时无 <code>console.error</code>、无 <code>pageerror</code>。</li>
+</ul>
+<h4 id="笔记工作站-7-个阶段全部-pass">笔记工作站（7 个阶段全部 PASS）</h4>
+<ol>
+<li><strong>首屏</strong>：3 篇种子笔记、27 个考点；OCR 能力显示「Windows 本机 OCR」；页面没有重复 <code>id</code>；无脚本错误。</li>
+<li><strong>电子笔</strong>：在纸面上拖画荧光笔 → 保存 → 刷新后笔记仍在，Canvas 重新绘制出像素（采样 3092 个透明通道像素）；切换到朱红细笔再画，颜色 / 工具正确落盘；撤销、清空（取消不生效、确认后清空）都正确。</li>
+<li><strong>新建 / 编辑</strong>：新建「测试笔记：睡眠与记忆」并存入学科，保存即生成 3 个考点；刷新后仍在；继续编辑并 <code>Ctrl+Enter</code> 保存，变成 4 个考点；取消编辑会弹确认并丢弃未保存内容。</li>
+<li><strong>空内容校验 + 本地文字整理</strong>：不填直接整理会得到提示，不产生空笔记；粘贴一段文字会得到排版后的草稿，保存为「文字整理测试」（1 个考点）。页面如实标注「本地格式整理 · 未使用 AI」。</li>
+<li><strong>真实照片识别</strong>：选择 <code>tests/ocr-probe.png</code> → 预览 → 调本机 Windows OCR → 得到 117 字可编辑草稿 → 保存为「OCR 测试：议程设置」并生成 3 个考点。没有 AI 密钥时，界面明确说明是 OCR 识别 + 排版，不冒充语义总结。</li>
+<li><strong>删除</strong>：取消不删；确认后笔记消失，相关考点进度一并清理，选择自动落到另一篇笔记。</li>
+<li><strong>开题组</strong>：从当前笔记点「开始这篇的题组」，跳转 <code>/game/#session</code>，<code>activeSession</code> 属于该笔记、共 9 个题位，题目界面可见。</li>
+</ol>
+<p>全程无浏览器控制台错误、无未捕获异常。</p>
+<h4 id="专业范围联动-test_scope_e2e-py-6-项主检查-pass">专业范围联动（<code>test_scope_e2e.py</code>，6 项主检查 PASS）</h4>
+<ul>
+<li>计算机类只勾「数据结构」→ 进游戏版，范围条显示「计算机 · 数据结构」，开出一组 7 个槽位，全部来自该笔记。</li>
+<li>游戏题组进行中改选医学类（两门都勾）→ 弹出切换确认；确认后旧题组被放下（<code>activeSession = null</code>），笔记工作站显示 2 篇范围内笔记。</li>
+<li>极速版共用同一范围（2 篇笔记）；从它开出的 10 个槽位只来自生理学与医学免疫学。</li>
+<li>改选新闻传播学类只留「新闻学」→ 再确认，极速版只剩 1 篇；刷新后范围与新笔记仍在。</li>
+<li>从范围条选「先不设范围」→ 回到全部 7 篇已载入笔记，没有丢失旧进度。</li>
+<li>390 × 844 手机视口：专业页主按钮在屏幕内，专业 → 游戏版 → 极速版 → 工作站全程无横向溢出、无 console / pageerror；带范围的三张手机长截图见 <code>qa/scope-mobile-*.png</code>。</li>
+</ul>
+<h3 id="响应式与可访问性探针">2.3 响应式与可访问性探针</h3>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>页面 / 状态</th>
+<th>视口</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>游戏版首页、路径、错题本、我的、答题、揭晓、反馈</td>
+<td>390 × 844</td>
+<td>全部 <code>scrollWidth - clientWidth = 0</code>；无脚本错误；固定底栏下可滚动到最后一张卡</td>
+</tr>
+<tr>
+<td>笔记工作站首页 / 编辑器</td>
+<td>390 × 844</td>
+<td>单列布局，无横向溢出；编辑器表单宽 332 px，滚动到扫描区后按钮可达</td>
+</tr>
+<tr>
+<td>笔记工作站首页 / 编辑器</td>
+<td>768 × 1024</td>
+<td>单列布局，无横向溢出；首页高 3085 px，编辑器高 2349 px</td>
+</tr>
+<tr>
+<td>笔记工作站首页 / 编辑器</td>
+<td>1440 × 1000</td>
+<td>三栏布局；无横向溢出、无脚本错误</td>
+</tr>
+<tr>
+<td>专业范围页 / 三个学习台范围条</td>
+<td>1440 × 1000、390 × 844</td>
+<td><code>/majors/</code> 8 张方向卡；选择弹层按钮可达；三端无横向溢出；切换确认与焦点返回正常（范围 E2E 与截图）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>键盘可达性：<code>aria-label</code>、<code>aria-current</code>、<code>aria-pressed</code>、可见焦点样式、弹窗焦点返回、Esc 关闭、<code>Ctrl+Enter</code> 保存草稿均实现；跳转链接实测平时在屏幕外（不是截图工具里由于全页截图拼接出现的残影）。</li>
+<li>减少动态效果：应用「我的 → 减少动态效果」开关和系统 <code>prefers-reduced-motion</code> 都支持；游戏页关闭时立即停止庆祝动画。</li>
+<li>为减少视觉疲劳，全局使用系统字体栈，零外链字体 / CDN 图片。</li>
+</ul>
+<hr />
+<h2 id="关键回归证据">3. 关键回归证据</h2>
+<p>开发过程中被自动化测试或人工看截图发现、修复并留下断言的问题：</p>
+<ul>
+<li><strong>同考点重复问法</strong>：回炉时可能换题却遇到同一个问法。修复后每个题位记录 <code>usedVariantIds</code>，端到端断言同一考点历次 <code>variantId</code> 不重复。</li>
+<li><strong>完成奖励重复发放</strong>：曾担心在完成页刷新或前往首页重复加 XP。现在奖励在进入 <code>complete</code> 时幂等发放，归档只清会话；两种端到端都断言了归档前后 XP / 完成数一致。</li>
+<li><strong>错题反馈泄露占位符</strong>：早期短答题自评没记住后，反馈里会显示 <code>almost</code> 这个内部值。改为回显用户真实作答，并增加端到端断言反馈中有草稿且没有 <code>almost</code>。</li>
+<li><strong>种子周活动未来日期</strong>：种子历史数据曾误把前 6 天写到未来，周图出现 Tue–Sun 之外的柱子。已改为过去日期，并留下「种子的历史不会写到未来」回归测试。</li>
+<li><strong>工作站重复 <code>id</code></strong>：静态扫描面板标题与输入框都曾使用 <code>s-scan-title</code>，导致标签关联错误和可访问性问题；已拆分为独立的标题 id，探针断言页面 <code>id</code> 不重复。</li>
+<li><strong>AI 提示 / OCR 文案诚实性</strong>：没有密钥时任何界面都写「未使用 AI」「本地格式整理」，不会把 OCR 排版说成语义总结。</li>
+<li><strong>手机选择弹层被自己设成 inert</strong>：范围页第一版把 <code>main</code> 一起设成 <code>inert</code>（选择弹层在 <code>main</code> 里），导致 <code>#mj-go</code> 无法点击；现改为只把弹层之外的兄弟节点设成 inert，并在打开时聚焦标题、关闭时返还焦点；范围 E2E 断言按钮位置和 390px 可达性。</li>
+<li><strong>范围页考点数显示为 0</strong>：页面曾把 <code>compileNote()</code> 返回的原子数组当成 <code>{ atoms }</code> 取长度。修复后 8 个方向正确显示 16 / 14 个考点，并新增核心单测覆盖 13 篇新笔记可编译。</li>
+</ul>
+<hr />
+<h2 id="截图索引-qa">4. 截图索引（<code>qa/</code>）</h2>
+<ul>
+<li>游戏版：<code>game-home.png</code>、<code>game-path.png</code>、<code>game-wrong.png</code>、<code>game-me.png</code>、<code>game-question.png</code>、<code>game-feedback-wrong.png</code>、<code>game-report.png</code>、<code>game-complete.png</code>、<code>game-mobile-home.png</code>、<code>game-mobile-question.png</code></li>
+<li>极速版：<code>lite-dashboard.png</code>、<code>lite-question.png</code>、<code>lite-reveal.png</code>、<code>lite-complete.png</code>、<code>lite-e2e-complete.png</code></li>
+<li>工作站：<code>studio-home.png</code>、<code>studio-editor.png</code>、<code>studio-e2e-ocr-draft.png</code>、<code>studio-e2e-summarize-draft.png</code>、<code>studio-mobile-home.png</code>、<code>studio-mobile-editor.png</code>、<code>studio-tablet-home-viewport.png</code></li>
+<li>专业范围：<code>majors-home.png</code>、<code>majors-selected.png</code>、<code>majors-mobile-home.png</code>、<code>majors-mobile-sheet.png</code>、<code>scope-game-home.png</code>、<code>scope-lite-home.png</code>、<code>scope-studio-home.png</code>、<code>scope-lite-journalism.png</code>、<code>scope-mobile-game.png</code>、<code>scope-mobile-lite.png</code>、<code>scope-mobile-studio.png</code></li>
+<li>文档站：<code>docs-desktop.png</code>、<code>docs-mobile.png</code>、<code>docs-acceptance.png</code></li>
+</ul>
+<p>这些截图由真实页面生成；截图里的年份 / 时间是 2026-12-22 的验收环境时间，不代表用户数据。</p>
+<hr />
+<h2 id="未覆盖项与已知边界">5. 未覆盖项与已知边界</h2>
+<ul>
+<li><strong>真实 AI 大模型</strong>：本机没有配置 API Key。AI 调用已用桩服务验证（消息组装、服务端密钥、失败回退），但真实模型的总结质量和延迟取决于所选服务商与模型。没有 Key 时主流程不被阻断。</li>
+<li><strong>实体触控笔</strong>：用 Chrome 鼠标指针事件模拟绘制，未在真实 iPad / 数位板 / 手写笔上做压感手测。代码会读取 <code>PointerEvent.pressure</code> 并按压力调制细笔线宽（鼠标固定按 0.5 处理，荧光笔只在平均压力附近轻微变化）；压感手感需要真实硬件复核，但绘制、保存、撤销不依赖压感。</li>
+<li><strong>实体手机</strong>：移动端检查来自 Chromium 设备模拟（390 × 844、768 × 1024），并非真机验证。</li>
+<li><strong>单一本地用户</strong>：v1.0 没有登录、多人协作或云同步。所有数据存浏览器 <code>localStorage</code>，换设备或换端口需使用「我的 → 导出备份 / 导入备份」迁移。清浏览器站点数据会丢数据。</li>
+<li><strong>OCR 平台</strong>：本机 OCR 只在 Windows 上可用；Linux / macOS 未配置 AI 视觉时，照片识别返回错误并提示，但粘贴文字整理、编辑、批注、刷题完整可用。Windows 上的照片 OCR 已用真实中文截图验证。</li>
+<li><strong>AI 内容</strong>：任何 AI 回答都可能出错；保存前先人工校对，不把 AI 生成草稿当成教材原文。</li>
+<li><strong>键盘快捷测试</strong>：Esc / Ctrl+Enter 的交互由 Playwright 键盘事件覆盖；不同系统的辅助技术（如特定旁白软件）未逐一实测。</li>
+<li><strong>浏览器</strong>：目标为现代常青浏览器；本报告在 Chrome 中完成验证，未逐一做 Firefox / Safari 手测。</li>
+</ul>
+<hr />
+<h2 id="复现方式">6. 复现方式</h2>
+<pre><code class="language-powershell">cd beiduofen             # 从解压目录进入项目根目录
+npm test                 # 30 个单元 / 接口测试
+npm start                # http://127.0.0.1:4173（另开一个终端）
+npm run test:e2e         # 四条浏览器端到端
+python scripts/build_docs.py   # 文档源改动后重建 public/docs
+</code></pre>
+<p>端到端脚本需要 Python + Playwright + Chrome；<code>npm run test:e2e</code> 会复用已在 <code>127.0.0.1:4173</code> 运行的服务，不存在时自己启动临时服务并在结束后关闭。</p>
+<p>Windows 上也可以直接双击项目根目录的 <code>start.bat</code> 启动并打开首页；解压即用，不需要 <code>npm install</code>。</p>
+<p><strong>验收结论：可用，可用于期末周背书。</strong></p>
+      </article>
+      <footer class="doc-paper-foot">
+        <a class="doc-back" href="/">← 返回方案首页</a>
+        <span>背多分 v1.0 · 本地优先 · 无遥测</span>
+      </footer>
+    </main>
+  </div>
+
+  <footer class="doc-site-foot">
+    <span>背多分 · 把「看过」变成「真的会了」</span>
+    <span><a href="/docs/">开发文档</a> · <a href="/docs/acceptance.html">验收报告</a> · <a href="/api/health">服务状态</a></span>
+  </footer>
+</body>
+</html>

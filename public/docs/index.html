@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="背多分 · 期末周背书系统开发文档与验收报告">
+  <title>开发文档 · 背多分</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body class="doc-body">
+  <a class="skip-link" href="#doc-content">跳到正文</a>
+  <header class="doc-top">
+    <div class="doc-top-inner">
+      <a class="doc-brand" href="/" aria-label="背多分首页">
+        <img src="/assets/hippo.svg" alt="" width="44" height="44">
+        <span><strong>背多分</strong><small>DEVELOPMENT DOCS</small></span>
+      </a>
+      <nav class="doc-route" aria-label="站点导航">
+        <a href="/">首页</a><a href="/lite/">极速模式</a><a href="/game/">海马冲刺营</a><a href="/studio/">笔记工作站</a><a href="/docs/" class="is-active" aria-current="page">开发文档</a>
+      </nav>
+      <div class="doc-actions">
+        <a class="doc-action" href="/docs/acceptance.html">验收报告</a>
+        <a class="doc-action doc-action-primary" href="%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3.md" download>↓ 下载 Markdown</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-toc" aria-label="本页目录">
+      <p class="doc-toc-title">本页目录 <span>ON THIS PAGE</span></p>
+      <div class="toc">
+<ul>
+<li><a href="#摘要">0. 摘要</a></li>
+<li><a href="#背景-目标与边界">1. 背景、目标与边界</a><ul>
+<li><a href="#用户与场景">1.1 用户与场景</a></li>
+<li><a href="#产品目标">1.2 产品目标</a></li>
+<li><a href="#非目标">1.3 非目标</a></li>
+<li><a href="#设计依据">1.4 设计依据</a></li>
+</ul>
+</li>
+<li><a href="#三个可运行方案">2. 三个可运行方案</a><ul>
+<li><a href="#方案-a-极速模式-lite">2.1 方案 A · 极速模式（/lite/）</a></li>
+<li><a href="#方案-b-海马冲刺营-game-推荐默认入口">2.2 方案 B · 海马冲刺营（/game/，推荐默认入口）</a></li>
+<li><a href="#方案-c-ai-笔记工作台-studio">2.3 方案 C · AI 笔记工作台（/studio/）</a></li>
+<li><a href="#三个方案怎么选">2.4 三个方案怎么选</a></li>
+<li><a href="#专业范围-只背要考的-majors">2.5 专业范围：只背要考的（/majors/）</a></li>
+</ul>
+</li>
+<li><a href="#核心体验-一组-10-题的闭环">3. 核心体验：一组 10 题的闭环</a><ul>
+<li><a href="#用户看到的主线">3.1 用户看到的主线</a></li>
+<li><a href="#十个槽位-不是十道死题">3.2 十个槽位，不是十道死题</a></li>
+<li><a href="#状态机">3.3 状态机</a></li>
+<li><a href="#为什么不是-答错就直接再出同一题">3.4 为什么不是“答错就直接再出同一题”</a></li>
+</ul>
+</li>
+<li><a href="#学习算法与判分规则">4. 学习算法与判分规则</a><ul>
+<li><a href="#知识原子-knowledge-atom">4.1 知识原子（Knowledge Atom）</a></li>
+<li><a href="#笔记语法与生成规则">4.2 笔记语法与生成规则</a></li>
+<li><a href="#判分与自评">4.3 判分与自评</a></li>
+<li><a href="#组卷-优先到期-薄弱与均衡">4.4 组卷：优先到期、薄弱与均衡</a></li>
+<li><a href="#简化间隔重复">4.5 简化间隔重复</a></li>
+<li><a href="#xp-任务与连胜">4.6 XP、任务与连胜</a></li>
+<li><a href="#错题本">4.7 错题本</a></li>
+</ul>
+</li>
+<li><a href="#笔记-拍照与电子笔批注">5. 笔记、拍照与电子笔批注</a><ul>
+<li><a href="#笔记的产生方式">5.1 笔记的产生方式</a></li>
+<li><a href="#电子笔批注">5.2 电子笔批注</a></li>
+<li><a href="#拍照识别流程-studio">5.3 拍照识别流程（Studio）</a></li>
+</ul>
+</li>
+<li><a href="#ai-集成设计">6. AI 集成设计</a><ul>
+<li><a href="#接口约定">6.1 接口约定</a></li>
+<li><a href="#api">6.2 API</a></li>
+<li><a href="#prompt-约定-摘要">6.3 Prompt 约定（摘要）</a></li>
+<li><a href="#什么时候不用-ai">6.4 什么时候不用 AI</a></li>
+</ul>
+</li>
+<li><a href="#信息架构与界面">7. 信息架构与界面</a><ul>
+<li><a href="#导航">7.1 导航</a></li>
+<li><a href="#答题页布局">7.2 答题页布局</a></li>
+<li><a href="#视觉语言">7.3 视觉语言</a></li>
+<li><a href="#文案原则">7.4 文案原则</a></li>
+</ul>
+</li>
+<li><a href="#技术架构">8. 技术架构</a><ul>
+<li><a href="#总体结构">8.1 总体结构</a></li>
+<li><a href="#目录">8.2 目录</a></li>
+<li><a href="#本地数据模型-localstorage-键-beiduofen-v1">8.3 本地数据模型（localStorage 键：beiduofen:v1）</a></li>
+<li><a href="#引擎接口-public-js-core-engine-js">8.4 引擎接口（public/js/core/engine.js）</a></li>
+<li><a href="#性能与容量">8.5 性能与容量</a></li>
+<li><a href="#安全与隐私">8.6 安全与隐私</a></li>
+</ul>
+</li>
+<li><a href="#验收与测试">9. 验收与测试</a><ul>
+<li><a href="#p0-验收清单">9.1 P0 验收清单</a></li>
+<li><a href="#测试层次">9.2 测试层次</a></li>
+<li><a href="#性能与可访问性验收">9.3 性能与可访问性验收</a></li>
+</ul>
+</li>
+<li><a href="#版本路线图">10. 版本路线图</a><ul>
+<li><a href="#v1-0-本次可运行原型">v1.0 · 本次可运行原型</a></li>
+<li><a href="#v1-1-真实使用加固-1-2-周">v1.1 · 真实使用加固（1~2 周）</a></li>
+<li><a href="#v1-2-多端与复习计划-2-4-周">v1.2 · 多端与复习计划（2~4 周）</a></li>
+<li><a href="#v2-0-自适应与班级">v2.0 · 自适应与班级</a></li>
+</ul>
+</li>
+<li><a href="#风险与对策">11. 风险与对策</a></li>
+<li><a href="#运行与维护">12. 运行与维护</a><ul>
+<li><a href="#启动">12.1 启动</a></li>
+<li><a href="#入口">12.2 入口</a></li>
+<li><a href="#测试">12.3 测试</a></li>
+<li><a href="#数据说明">12.4 数据说明</a></li>
+</ul>
+</li>
+<li><a href="#附录-a-原始需求-设计映射">附录 A：原始需求 → 设计映射</a></li>
+<li><a href="#附录-b-术语表">附录 B：术语表</a></li>
+</ul>
+</div>
+
+    </aside>
+
+    <main class="doc-paper" id="doc-content">
+      <header class="doc-hero doc-hero-doc">
+        <p class="doc-kicker">BEIDUOFEN · DEVELOPMENT DOC</p>
+        <h1>背多分 · 期末周背书系统开发文档</h1>
+        <p class="doc-lead">把书拷进脑子里是玩笑，把「看过」变成「真的会了」是这套系统要干的活。</p>
+        <div class="doc-meta"><span>v1.0 · 可运行原型</span><span>2026-12-22</span><span>3 个方案 + 专业范围 · 118 个考点</span><span>0 npm 依赖</span></div>
+      </header>
+      <article class="doc-article">
+<blockquote>
+<p>版本：v1.0（可运行原型）<br />
+日期：2026-12-22<br />
+一句话：<strong>把书拷进脑子里是玩笑，把「看过」变成「真的会了」是这套系统要干的活。</strong></p>
+</blockquote>
+<hr />
+<h2 id="摘要">0. 摘要</h2>
+<p><strong>背多分</strong>是一个面向期末周大学生的本地优先（local-first）背书系统。它把学习流程收束成一条短链路：</p>
+<blockquote>
+<p>拍照/写笔记 → 整理成结构化笔记 → 用电子笔划重点 → 自动生成填空与简答题 → <strong>10 题一组作答 → 只把错题换一种问法再出题 → 直到这一组的 10 个考点全部答对</strong>。</p>
+</blockquote>
+<p>产品重点不是“再做一个题库”，而是把<strong>提取练习（retrieval practice）</strong>做得足够顺、足够好玩：</p>
+<ul>
+<li>一组最多 10 个“知识槽位”，每个槽位绑定一个知识原子，而不是绑定一道死题。</li>
+<li>全部答对才通关；答错不惩罚，只是进入下一轮“错题回流”，并优先换一种问法，避免“把选项背下来”。</li>
+<li>填空题即时自动判分；简答题先对照关键词，再由学习者做一次诚实自评。</li>
+<li>用简化间隔重复安排下一次复习；用 XP、连胜、每日任务、海马同学与学习路径提供即时正反馈。</li>
+<li>数据默认只保存在本机浏览器；AI 能力是可插拔的，不配置 Key 也能用本地规则完成主要闭环。</li>
+<li>可按<strong>专业方向 → 科目</strong>设定复习范围，三个方案共享同一范围；8 个专业方向、16 门科目，每个方向配套 2 篇按需载入的笔记。</li>
+</ul>
+<p>本次交付<strong>一份开发文档 + 一个专业范围入口 + 三个可运行方案</strong>：</p>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>入口</th>
+<th>适合谁</th>
+<th>核心气质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · 极速模式</td>
+<td><code>/lite/</code></td>
+<td>考前 48 小时，已经有笔记，只想少点干扰、快点背</td>
+<td>单屏、信息密度高、直接开背</td>
+</tr>
+<tr>
+<td>B · 海马冲刺营</td>
+<td><code>/game/</code></td>
+<td>容易拖延、需要即时反馈和陪伴感的人</td>
+<td>多邻国式游戏化、连胜、每日任务、学习路径</td>
+</tr>
+<tr>
+<td>C · AI 笔记工作台</td>
+<td><code>/studio/</code></td>
+<td>只有照片/散乱笔记，需要先整理再复习的人</td>
+<td>照片识别、可编辑笔记、电子笔批注、考点生成</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个入口共用同一套核心引擎与同一份本地学习数据，可以随时切换。</p>
+<p>入口外的先导页 <code>/majors/</code> 不是第四个刷题方案，而是三个方案共用的<strong>范围开关</strong>：先选专业方向、再勾选要考的科目，三个学习台就只围绕你选的范围展示与出题。</p>
+<hr />
+<h2 id="背景-目标与边界">1. 背景、目标与边界</h2>
+<h3 id="用户与场景">1.1 用户与场景</h3>
+<p>典型用户是期末周的大学生，时间以小时计，任务是把课程重点从“有印象”推到“能独立回忆”。他们的真实材料往往是：</p>
+<ul>
+<li>老师的 PPT 截图、教材照片、同学拍的板书；</li>
+<li>已经整理了一半的电子笔记；</li>
+<li>平板上的手写批注，或者只能用鼠标/手指圈画重点。</li>
+</ul>
+<p>典型阻碍不是“没有题”，而是：</p>
+<ol>
+<li>看完一遍觉得会了，合上书却写不出来；</li>
+<li>错题重做时记住了答案位置，并没有真正记住知识；</li>
+<li>复习工具流程太重，期末周没有心情维护一个大型知识库；</li>
+<li>复习本身枯燥，容易在“再刷五分钟手机”里结束。</li>
+</ol>
+<h3 id="产品目标">1.2 产品目标</h3>
+<p><strong>北极星指标</strong>：单位学习时间内“从提示到独立回忆”的完成量。原型阶段用下面几个可观测指标近似：</p>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>目标方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>闭环完成率</td>
+<td>开始的 10 题组中，走到全部槽位正确的比例</td>
+<td>≥ 65%</td>
+</tr>
+<tr>
+<td>首轮正确率</td>
+<td>第一轮首次作答就正确的比例</td>
+<td>20%~70%（过低说明太难，过高说明没测到不会的）</td>
+</tr>
+<tr>
+<td>保持情况</td>
+<td>10 分钟后 / 次日间隔复习的再答对率</td>
+<td>次日 ≥ 75%</td>
+</tr>
+<tr>
+<td>单组耗时</td>
+<td>从开始到通关的中位时间</td>
+<td>5~10 分钟</td>
+</tr>
+<tr>
+<td>错题回流成功率</td>
+<td>错题在下一轮首次答对的比例</td>
+<td>逐轮升高</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="非目标">1.3 非目标</h3>
+<ul>
+<li>不做“押题”“泄题”“保证提分”的承诺；示例笔记只是演示，请以任课教师和教材为准。</li>
+<li>不真的给大脑插 U 盘；产品里的“脑洞”只做趣味表达。</li>
+<li>v1.0 不做账号体系、多端实时同步、社交排行榜、班级管理。</li>
+<li>v1.0 的间隔重复是可解释的简化规则，不宣称等同于完整的 FSRS / SM-2 算法。</li>
+<li>不把 AI 输出当标准答案；AI 失败必须优雅降级，不能阻断核心复习。</li>
+</ul>
+<h3 id="设计依据">1.4 设计依据</h3>
+<p>产品采用四条学习科学原则：</p>
+<ol>
+<li><strong>提取练习</strong>：先回忆再看答案，比重复阅读更能留下长期记忆（Roediger &amp; Karpicke, 2006）。</li>
+<li><strong>间隔练习</strong>：把复习分散到不同时间，通常优于集中突击（Cepeda et al., 2006）。</li>
+<li><strong>变式练习</strong>：对同一个知识点换角度提问，促使学习者提取“概念”而不是“题面”。</li>
+<li><strong>即时反馈与低惩罚</strong>：答错后立刻看到答案，并马上进入下一轮；不扣分、不清零、不制造羞耻感。</li>
+</ol>
+<hr />
+<h2 id="三个可运行方案">2. 三个可运行方案</h2>
+<h3 id="方案-a-极速模式-lite">2.1 方案 A · 极速模式（<code>/lite/</code>）</h3>
+<p><strong>定位</strong>：考前最后 48 小时的无干扰刷题台。</p>
+<ul>
+<li>首页只保留：今日到期 / 新考点 / 已掌握数量、开始一组、当前范围进度与当前笔记列表。</li>
+<li>页头只保留：笔记工作站 / 游戏版 / 首页三个跳转，不设底部导航与游戏化模块。</li>
+<li>答完一组后只显示必要结果；视觉刺激较弱，适合图书馆或深夜。</li>
+<li>笔记编辑与电子笔批注由「笔记工作站」承载，极速版顶部直达入口，弱化但不缺席。</li>
+<li>和游戏版共享进度：在游戏版赚的 XP、连胜、错题都会带过来。</li>
+</ul>
+<p><strong>何时推荐</strong>：笔记已成型、时间紧、容易分心，想把屏幕上的每一步都变成“下一步就答题”。</p>
+<h3 id="方案-b-海马冲刺营-game-推荐默认入口">2.2 方案 B · 海马冲刺营（<code>/game/</code>，推荐默认入口）</h3>
+<p><strong>定位</strong>：把重复复习包装成一场每天 10 分钟的小游戏。</p>
+<ul>
+<li>首页有“今日主线”、每日任务、复习范围进度、错题回锅入口、本周脑力柱状图。</li>
+<li>侧栏有学习路径：每一科由 9 个知识点节点组成，待复习 / 新考点 / 巩固中 / 已拿下用不同状态表示。</li>
+<li>连胜、今日 XP、连击、通关奖励可见；答对有小音效和进度动画，通关有庆祝动效。</li>
+<li>小海马是记忆的隐喻：海马体（hippocampus）与记忆形成相关；它只在文字和反馈里出现，不干扰作答。</li>
+<li>支持关闭音效与减少动态效果（跳过庆祝动画、缩短过渡）。</li>
+</ul>
+<p><strong>何时推荐</strong>：一个人复习容易拖，想要陪伴感、阶段感和正反馈。</p>
+<h3 id="方案-c-ai-笔记工作台-studio">2.3 方案 C · AI 笔记工作台（<code>/studio/</code>）</h3>
+<p><strong>定位</strong>：从照片或一段散乱文字开始，把“原材料”加工成可复习的结构化笔记。</p>
+<ul>
+<li>三栏工作台：左边笔记列表，中间笔记 / 编辑器 / 电子笔批注，右边“照片 → 笔记”面板。</li>
+<li>照片识别：</li>
+<li><strong>Windows 本机离线 OCR</strong>：调用系统内置 <code>Windows.Media.Ocr</code>（本机已有 <code>zh-Hans-CN</code> 识别器），不需要 API Key。</li>
+<li><strong>可选 AI 视觉总结</strong>：配置 OpenAI 兼容接口后，把图片交给视觉模型整理成有标题、定义、列表的 Markdown 笔记。</li>
+<li>无 AI 配置时，OCR 后生成本地结构草稿；不假装语义总结。</li>
+<li>笔记支持直接修改；保存后自动重新编译“知识原子”，并提示生成了多少考点。</li>
+<li>电子笔批注：荧光笔、细笔、橡皮、撤销与清空；笔迹以归一化坐标保存，支持鼠标、手指和触控笔（读取压感改变线宽）。</li>
+<li>一键从该笔记开始题组（最多 10 个考点，不足时按实际数量），或只刷该笔记的错题。</li>
+</ul>
+<p><strong>何时推荐</strong>：只有教材照片；或者想把“整理笔记 → 划线 → 出题”放在一个工作台内完成。</p>
+<h3 id="三个方案怎么选">2.4 三个方案怎么选</h3>
+<pre><code class="language-text">已经有一份清楚的笔记？
+├─ 想快点结束、不想看动画      → 方案 A 极速模式
+└─ 容易拖、想要正反馈           → 方案 B 海马冲刺营
+只有照片 / 散乱文字 / 想先整理  → 方案 C AI 笔记工作台
+</code></pre>
+<h3 id="专业范围-只背要考的-majors">2.5 专业范围：只背要考的（<code>/majors/</code>）</h3>
+<p>期末周最贵的不是“资料少”，而是“背了不考”。<code>/majors/</code> 提供一个两步选择：</p>
+<ol>
+<li><strong>8 个专业方向</strong>：新闻传播学类（传播学、新闻学）、医学类（生理学、医学免疫学）、管理学类（管理学、组织行为学）、计算机类（数据结构、计算机网络）、法学类（法理学、宪法学）、中国语言文学类（中国古代文学、现代汉语）、教育学类（教育心理学、教育学原理）、经济学类（微观经济学、宏观经济学）。</li>
+<li><strong>勾选要考的科目</strong>：默认勾选该方向的两门，可以只留一门；确认后进入海马冲刺营、极速刷题或笔记工作站（从哪个入口来就回哪个入口）。</li>
+</ol>
+<p>落地规则：</p>
+<ul>
+<li>每个方向配套 2 篇新笔记（每篇 7 个知识原子，共 13 篇 91 个原子；含初始 3 篇后全部载入时共 16 篇 118 个原子）。首次确认该方向时<strong>按需载入</strong>对应笔记，之后即使换方向、取消勾选也不会删除已载入的笔记或已有进度。</li>
+<li>三个学习台共用同一份 <code>profile</code>，并在首页显示「当前复习范围」条；学习路径、组卷、错题回锅、笔记列表与题组开练都只看范围内笔记。极速版与海马版的 <code>start-smart</code> 只抽范围内原子，彻底没题时会给出空状态并引导换范围；每日任务、XP 与本周脑力仍是整台学习台的全局记录，不随切范围清零。</li>
+<li>非预设学科的<strong>自建笔记始终保留可见</strong>，不会被任何专业范围藏起来；工作站的科目下拉也只显示当前范围已有笔记的学科，避免重复造科目名。</li>
+<li>换范围时若进行中的答题组包含新范围外的题目，会先弹出确认；确认后放下该组（已结算的 XP、错题与笔记都在），回来看不到范围外内容。取消则原范围与当前题都不动；若活动题组本来就在新范围内，则保留继续。</li>
+<li>选择结果、已载入方向与自定义字段写入同一份本地数据（<code>profile</code>、<code>majorsLoaded</code>），刷新/重开浏览器后保留；<code>/majors/</code> 页可随时改选或「先不设范围」恢复全部内容。</li>
+<li>范围只影响“学什么/考什么”，不修改笔记正文，也不清空任何已有历史；重新导入没有这两个字段的旧备份时，<code>normalizeState</code> 会补成未设范围。</li>
+</ul>
+<hr />
+<h2 id="核心体验-一组-10-题的闭环">3. 核心体验：一组 10 题的闭环</h2>
+<h3 id="用户看到的主线">3.1 用户看到的主线</h3>
+<ol>
+<li><strong>选择范围</strong>：全部（默认最多 10 题，按到期 / 错题 / 新题排序）、某个笔记的针对性复习（学习路径「冲这科」/「开始这篇的题组」），或错题狙击（只取未清空的错题）。</li>
+<li><strong>开始第一轮</strong>：系统选 10 个知识槽位，逐题显示填空或简答。</li>
+<li><strong>作答</strong>：
+   - 填空：输入答案 → 回车提交 → 立即自动判分。
+   - 简答：先输入自己的回忆 → 看参考答案与关键词对照 → 自己选“记住了”或“没记住”。
+   - 不会可以看答案；该槽位照样算错，没有惩罚。</li>
+<li><strong>反馈</strong>：显示正误、正确答案、来源提示、获得 XP。错误槽位进入“错题回流”。</li>
+<li><strong>第一轮结算</strong>：<code>答对 6 个，还有 4 个考点要再腌一遍</code>。点击“错题回流”。</li>
+<li><strong>错题回流</strong>：只考那 4 个槽位。系统优先从<strong>同一个知识原子的另一个问法/另一个挖空</strong>出题，直到每个槽位都答对。</li>
+<li><strong>通关</strong>：所有槽位为正确后出现完成页，结算 XP、首次答对率、用时与奖励；该组完成。</li>
+</ol>
+<blockquote>
+<p>例：首轮题目是“<code>______</code>：大众传媒通过反复报道和突出某些议题，影响公众对议题重要性的认知。”
+答错后，回流题不再是同一个挖空，而可能变成“用自己的话解释议程设置理论”，或改为挖空“议题重要性”。</p>
+</blockquote>
+<h3 id="十个槽位-不是十道死题">3.2 十个槽位，不是十道死题</h3>
+<ul>
+<li>一组最多 <code>limit = 10</code> 个槽位，每个槽位绑定一个 <code>atomId</code>（知识原子），不重复绑定同一原子。</li>
+<li>槽位记录 <code>attempts</code>、<code>wrongCount</code>、<code>cleared</code> 和已用变式；待答队列 <code>pending</code>、回流队列 <code>retryQueue</code> 与当前题 <code>current</code> 由会话持有。</li>
+<li>一道题 (<code>question variant</code>) 是知识原子的一个“问法投影”；同一个槽位每轮可以选择不同的问法。</li>
+<li>题库不足 10 个知识原子时，这一组就使用实际数量并明确显示；三篇示例笔记各 9 个原子，默认组会跨三科取满 10 个槽位。</li>
+<li>若某个原子的问法耗尽：仍会继续使用变式；若只有一个变式，就允许原题再次出现，并在文档与提示中说明这是题意复用，不是新题。</li>
+</ul>
+<h3 id="状态机">3.3 状态机</h3>
+<pre><code class="language-text">createSession
+      │
+      ▼
+┌──────────────┐  submitAnswer  ┌──────────────┐
+│   question   │ ─────────────▶ │   feedback   │
+└──────────────┘                └──────┬───────┘
+      ▲                                │ advanceAfterFeedback
+      │ pending 还有题                 │
+      └────────────────────────────────┘
+                                       │ pending 空，retryQueue 非空
+                                       ▼
+                              ┌────────────────┐
+                              │ round_complete │
+                              └───────┬────────┘
+                                      │ startRetryRound
+                                      ▼
+                                   question
+                                       │ pending 空，retryQueue 空
+                                       ▼
+                                  ┌──────────┐
+                                  │ complete │
+                                  └──────────┘
+</code></pre>
+<p>关键不变量：</p>
+<pre><code class="language-text">pending 空 且 retryQueue 空  ⇔  所有槽位已 cleared  ⇔  phase = complete
+每次进入 feedback 只发生一次状态迁移，避免刷新/双击重复加 XP
+</code></pre>
+<h3 id="为什么不是-答错就直接再出同一题">3.4 为什么不是“答错就直接再出同一题”</h3>
+<ul>
+<li>直接重播原题容易形成“我刚才看到答案是 XX”的短时记忆假象。</li>
+<li>变式迫使学习者重新提取。当前编译器为每个定义至少准备：</li>
+<li>一道简答（回忆定义）；</li>
+<li>一道概念填空（给定义填术语）；</li>
+<li>每处 <code>==关键词==</code> 一道关键词填空。</li>
+<li>列表至少准备：一道整体简答 + 每个条目的补全填空。因此首批示例的每个考点都有 ≥2 个变式。</li>
+</ul>
+<hr />
+<h2 id="学习算法与判分规则">4. 学习算法与判分规则</h2>
+<h3 id="知识原子-knowledge-atom">4.1 知识原子（Knowledge Atom）</h3>
+<p>原子是出题的最小单位，不是句子。编译器 <code>compileNote(note)</code> 从 Markdown-lite 笔记生成：</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;n_xxx:def:9f3a2c1b&quot;,
+  &quot;noteId&quot;: &quot;n_xxx&quot;,
+  &quot;kind&quot;: &quot;definition&quot;,
+  &quot;title&quot;: &quot;议程设置理论&quot;,
+  &quot;section&quot;: &quot;核心定义&quot;,
+  &quot;variants&quot;: [
+    {
+      &quot;type&quot;: &quot;short&quot;,
+      &quot;prompt&quot;: &quot;不查笔记，用自己的话解释「议程设置理论」。&quot;,
+      &quot;answer&quot;: &quot;大众传媒通过反复报道和突出某些议题……&quot;,
+      &quot;keyPoints&quot;: [&quot;议题重要性&quot;],
+      &quot;label&quot;: &quot;简答 · 回忆定义&quot;
+    },
+    {
+      &quot;type&quot;: &quot;cloze&quot;,
+      &quot;prompt&quot;: &quot;______：大众传媒通过反复报道和突出某些议题……&quot;,
+      &quot;answer&quot;: &quot;议程设置理论&quot;,
+      &quot;accept&quot;: [&quot;议程设置理论&quot;],
+      &quot;label&quot;: &quot;填空 · 写出概念&quot;
+    }
+  ]
+}
+</code></pre>
+<p>ID 由 <code>noteId + kind + 标题与首段文本的短哈希</code> 生成；重复编译同一笔记得到相同 ID。修改某条知识点的文本会生成新 ID，旧进度会留在本地数据里但不再参与组卷（后续版本应做“编辑后保留进度”的显式迁移）。</p>
+<h3 id="笔记语法与生成规则">4.2 笔记语法与生成规则</h3>
+<p>编译器是纯函数，位于 <code>public/js/core/compiler.js</code>。</p>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>笔记写法</th>
+<th>生成的原子</th>
+<th>生成的问法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**术语**：解释……</code>，可在解释中使用 <code>==关键词==</code> 标出要挖空的内容</td>
+<td>定义原子</td>
+<td>简答（解释术语）；概念填空（挖去正文中出现的术语，或在定义前留空）；每个 <code>==关键词==</code> 一道关键词填空</td>
+</tr>
+<tr>
+<td><code>术语：解释……</code>（无加粗、行首非列表）</td>
+<td>定义原子</td>
+<td>同上（方便普通文本/OCR 草稿直接使用）</td>
+</tr>
+<tr>
+<td>小标题 + 连续 <code>-</code> / <code>1.</code> 列表</td>
+<td>列表原子</td>
+<td>整体简答；对每一项挖去冒号前的要点或整项</td>
+</tr>
+<tr>
+<td>普通段落中的 <code>==关键词==</code> / <code>**关键词**</code> / <code>X 是/指……</code></td>
+<td>兜底事实原子</td>
+<td>关键词填空或短句简答；无法可靠找到挖空点时跳过并给出 warning</td>
+</tr>
+<tr>
+<td><code>#</code> 标题、<code>&gt;</code> 引用、空行</td>
+<td>结构信息，不单独出题</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>匹配以“行”为基础，不把跨行句子硬拼；OCR 的结果应先由用户在工作台里修缮（或经 AI 整理）。所有行内标记在展示层转为 <code>&lt;strong&gt;</code> / <code>&lt;mark&gt;</code>；内容先转义再渲染，避免把笔记当 HTML 执行。</p>
+<h3 id="判分与自评">4.3 判分与自评</h3>
+<h4 id="填空题-自动">填空题（自动）</h4>
+<p>归一化后比较：</p>
+<pre><code class="language-text">去首尾空白 → 转小写 → 全角转半角 → 去掉空白与标点
+→ 统一上下标离子符号 → 比较 answer 与 accept 列表
+</code></pre>
+<p>例：<code>Na⁺内流</code>、<code>Na+ 内流</code>、<code>na+内流</code> 视为同一答案。同义答案由笔记里的 <code>==...==</code> 或后续 AI 生成时的 <code>accept</code> 补充；本地编译器默认只收标准形式，避免错误放宽。</p>
+<h4 id="简答题-关键词辅助-自评">简答题（关键词辅助 + 自评）</h4>
+<ol>
+<li>用户先凭记忆输入；</li>
+<li>看到参考答案和关键词命中情况（仅做提示，不做语义判定）；</li>
+<li>用户点击“记住了 · 判对”或“没记住 · 进错题”。</li>
+</ol>
+<p>理由：本地规则无法可靠做同义句语义判断；比起错误地判“不会”或“会”，把最终判断交给学习者更诚实、更稳。界面文案不把它包装成“AI 精准判分”。</p>
+<h3 id="组卷-优先到期-薄弱与均衡">4.4 组卷：优先到期、薄弱与均衡</h3>
+<p><code>selectSessionAtoms({ state, catalog, noteIds = [], mode = 'smart', limit = 10, now = Date.now() })</code>：</p>
+<ol>
+<li>过滤范围：按 <code>noteIds</code>；<code>mode = errors</code> 时只保留“错题未消灭”的原子（<code>wrongCount &gt; 0 &amp;&amp; box &lt; 4</code>）。</li>
+<li>单原子优先级分数（同领域内排序）：</li>
+</ol>
+<p><code>text
+   新原子：        55
+   到期复习：      70 + (6 - box) × 5 + min(24, 逾期小时 × 0.25)
+   还没到期：      20 + (6 - box)
+   有答错记录：    +8</code></p>
+<ol start="3">
+<li>按笔记分桶，每个桶按分数从高到低排序，在桶之间<strong>轮转取当前最高分</strong>，直到取满 10 个或候选耗尽。这样默认组不会变成“先把第一科背完”。</li>
+<li>错题狙击只从错题原子里取；不足 10 个时按实际数量开组，不混入普通候选题，界面会写明本组来源。</li>
+</ol>
+<p>初始示例档案（首次打开时写入本机）：每科 9 个原子（合计 27），其中 3 个到期、2 个新考点、2 个学习中、其余 2 个较稳。首页因此能展示真实可操作的状态，而不是空数据；<code>我的 → 重置示例数据</code> 可回到这个起点。</p>
+<h3 id="简化间隔重复">4.5 简化间隔重复</h3>
+<p>每个知识原子保存一个盒子 <code>box ∈ [0, 6]</code>，对应下次间隔：</p>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>box</th>
+<th>含义</th>
+<th>答对后的下次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>新芽 / 刚见过</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1</td>
+<td>刚记住</td>
+<td>10 分钟</td>
+</tr>
+<tr>
+<td>2</td>
+<td>初步熟悉</td>
+<td>1 天</td>
+</tr>
+<tr>
+<td>3</td>
+<td>已巩固</td>
+<td>3 天</td>
+</tr>
+<tr>
+<td>4</td>
+<td>扎实</td>
+<td>7 天</td>
+</tr>
+<tr>
+<td>5</td>
+<td>很稳</td>
+<td>14 天</td>
+</tr>
+<tr>
+<td>6</td>
+<td>长驻</td>
+<td>30 天</td>
+</tr>
+</tbody>
+</table></div>
+<p>更新规则（以“槽位进入本轮时的 boxBefore”为基准）：</p>
+<ul>
+<li><strong>首次作答即答对</strong>：<code>box = min(6, boxBefore + 1)</code>，<code>dueAt = now + INTERVAL[box]</code>。</li>
+<li><strong>答错</strong>：<code>box = max(0, boxBefore - 1)</code>，<code>dueAt = now</code>（立刻算到期）；<code>wrongCount++</code>。</li>
+<li><strong>回流后答对</strong>：<code>box = max(1, boxBefore)</code>，<code>dueAt = now + INTERVAL[box]</code>；不晋升。错一次会在下一次复习前再稳一稳，逻辑是“这次是认出来了，不是一次就稳”。</li>
+<li>所有作答都会更新 <code>lastReviewedAt</code>；答错另记 <code>lastWrongAt</code>。</li>
+</ul>
+<p>这套规则简单、透明、可测试。正式版本可替换为 FSRS 参数，但必须保留“首次 / 回流不同处理”的语义。</p>
+<h3 id="xp-任务与连胜">4.6 XP、任务与连胜</h3>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>行为</th>
+<th style="text-align: right;">XP</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次作答答对</td>
+<td style="text-align: right;">+10</td>
+<td>同一槽位第一轮答对</td>
+</tr>
+<tr>
+<td>回流后答对</td>
+<td style="text-align: right;">+6</td>
+<td>错题回流成功</td>
+</tr>
+<tr>
+<td>答错</td>
+<td style="text-align: right;">0</td>
+<td>不扣分、不清零</td>
+</tr>
+<tr>
+<td>通关奖励</td>
+<td style="text-align: right;">+20</td>
+<td>所有槽位 cleared 时一次性发放</td>
+</tr>
+<tr>
+<td>零失误通关</td>
+<td style="text-align: right;">+10</td>
+<td>本组没有任何错误</td>
+</tr>
+</tbody>
+</table></div>
+<p>每日任务（默认目标 30 XP）：</p>
+<ol>
+<li><strong>今日 XP 达标</strong>：<code>daily.xp ≥ 30</code>；</li>
+<li><strong>闭环 1 组</strong>：本日完成至少 1 组 10 题；</li>
+<li><strong>错题回锅 3 个</strong>：本日通过回流答对 3 个槽位。</li>
+</ol>
+<p>连胜规则：每日 XP 第一次达到目标时，若 <code>lastGoalDate</code> 是昨天则连胜 +1，否则重置为 1；中断一天自动清零。使用本地日期，不依赖服务器时钟。初始示例档案故意设置为“昨天已达标、今天还差 10 XP、连胜 4 天”，让首次打开就能体验一次“完成一题后触发今日达标”的正反馈。</p>
+<h3 id="错题本">4.7 错题本</h3>
+<ul>
+<li>定义：<code>wrongCount &gt; 0 &amp;&amp; box &lt; 4</code> 的知识原子。</li>
+<li>展示：错误次数、最近答错时间、所属笔记、可以“错题狙击”（最多 10 个，不足时按实际错题数开组，不混入常规题）。</li>
+<li>当该原子再次答对且 box 升至 ≥4 时视为“已消灭”；统计保留历史，不清空 <code>wrongCount</code>。</li>
+</ul>
+<hr />
+<h2 id="笔记-拍照与电子笔批注">5. 笔记、拍照与电子笔批注</h2>
+<h3 id="笔记的产生方式">5.1 笔记的产生方式</h3>
+<ol>
+<li><strong>手工新建</strong>：带引导模板，学习“小标题 + 加粗术语定义 + 列表”的写法。</li>
+<li><strong>编辑现有笔记</strong>：标题、学科、正文均可改；保存即重新编译，旧原子被替换。</li>
+<li><strong>照片生成</strong>：Studio 工作台把照片发给本机服务识别（本机 OCR 或可选 AI 视觉总结），结果新建为一篇可编辑笔记，不覆盖旧笔记。</li>
+<li><strong>导入本地备份</strong>：通过 JSON 备份文件整体恢复（<code>我的</code> 页面）。</li>
+</ol>
+<h3 id="电子笔批注">5.2 电子笔批注</h3>
+<ul>
+<li>画布叠加在笔记纸面上方；批注模式开启时才接收指针事件，阅读时不影响文本选择与滚动。</li>
+<li>工具：荧光笔（半透明宽线）、细笔（3 色可选）、橡皮、撤销、清空。</li>
+<li>监听 <code>PointerEvent</code>，支持鼠标、触摸与触控笔；若 <code>event.pressure &gt; 0</code> 则用它调制线宽。</li>
+<li>笔迹保存为归一化坐标点列的矢量数据：<code>{tool, color, width, points:[[x,y,pressure], …]}</code>，不存整张位图，体积极小，可缩放重绘。</li>
+<li>在 <code>ResizeObserver</code> 触发时按当前画布尺寸重画全部笔迹。</li>
+<li>已知限制：批注以整个笔记纸面为坐标参考；修改正文导致文本重排后，笔迹不会自动重新锚定到对应文字。正式版应把笔迹锚定到 Markdown 内容块 ID + 块内偏移，或先在保存正文时提示“正文改动可能让批注偏移”。</li>
+</ul>
+<h3 id="拍照识别流程-studio">5.3 拍照识别流程（Studio）</h3>
+<pre><code class="language-text">选择 1~6 张图片（本地 FileReader 读成 data URL，发往本机服务）
+        │
+        ▼
+POST /api/ai/scan { images:[dataUrl…] }
+        │
+        ├─ 配置了 AI 视觉模型 ──→ 调用 OpenAI 兼容 chat/completions，返回结构化笔记
+        │
+        ├─ 未配置 AI，系统为 Windows ──→ scripts/win-ocr.ps1（Windows.Media.Ocr）
+        │                                   └─ 本地草稿整理：清理空格、识别“术语：解释”行
+        │
+        └─ 两者都不可用 ──→ 返回可读错误 + 建议（仍可手动输入笔记）
+        │
+        ▼
+新建笔记 → 用户校对/修改 → 保存 → compileNote → 开始 10 题闭环
+</code></pre>
+<p><strong>诚实标注</strong>：本地路径只做 OCR 与格式整理，不做生成式“总结”；界面会显示“本地 OCR · 未配置 AI”。配置 AI 后才会显示“AI 视觉总结”。无论哪条路径，识别结果都需要用户校对，系统不保证 OCR/LLM 零错误。</p>
+<hr />
+<h2 id="ai-集成设计">6. AI 集成设计</h2>
+<h3 id="接口约定">6.1 接口约定</h3>
+<p>服务端只接受 OpenAI 兼容的 <code>POST {AI_BASE_URL}/chat/completions</code>，不依赖特定厂商 SDK：</p>
+<pre><code class="language-dotenv">AI_BASE_URL=https://api.openai.com/v1
+AI_API_KEY=sk-...
+AI_TEXT_MODEL=gpt-4o-mini
+AI_VISION_MODEL=gpt-4o-mini
+</code></pre>
+<p>若只配置文字模型，可以做 OCR 文本整理；若配置视觉模型，照片可以直接识别并总结。<code>.env</code> 放项目根目录，由服务端读取，<strong>永不发送到浏览器或写入笔记</strong>。没有配置时，所有 AI 接口都按本地降级路径返回，不报错、不白屏。</p>
+<h3 id="api">6.2 API</h3>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>请求</th>
+<th>响应 / 行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/health</code></td>
+<td>—</td>
+<td><code>{ ok, app, version, ai, ocr }</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/ai/status</code></td>
+<td>—</td>
+<td><code>{ ai: {configured, vision, text}, ocr: "windows-ocr"\|"none" }</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/ai/scan</code></td>
+<td><code>{ images: [dataUrl], prefer?: "auto"\|"local" }</code></td>
+<td><code>{ ok, text, provider, warnings }</code>；识别出的文本交给前端新建笔记</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/ai/summarize</code></td>
+<td><code>{ text, title? }</code></td>
+<td><code>{ ok, text, provider, warnings }</code>；配置文字模型时做语义整理，否则本地格式整理</td>
+</tr>
+</tbody>
+</table></div>
+<p>限制与保护：</p>
+<ul>
+<li>请求体硬上限 28 MB；单张图片仅接受 PNG/JPEG/WebP 的 data URL，最多 6 张、每张 ≤ 6 MB。</li>
+<li>服务默认只监听 <code>127.0.0.1</code>，不暴露到局域网；可通过 <code>HOST=0.0.0.0</code> 显式开放（需自行评估网络环境）。</li>
+<li>上传的图片写入临时目录，识别完成立即删除；不写入笔记库、不落盘保存原图。</li>
+<li>超时 120 秒；错误统一返回 <code>{ok:false, code, message}</code>，前端保留当前笔记不受影响。</li>
+<li>提示词要求“只整理图中或原文有的信息，不补充外部知识”；仍需用户校对。</li>
+</ul>
+<h3 id="prompt-约定-摘要">6.3 Prompt 约定（摘要）</h3>
+<ul>
+<li>角色：期末周学习助理。</li>
+<li>任务：把图片/OCR 文本整理成可编译的 Markdown-lite 笔记。</li>
+<li>规则：只使用输入里出现的事实；合并断行、删除页眉页脚/页码；用 <code>##</code> 分节；定义写成 <code>**术语**：解释</code>；把最值得挖空的短语写成 <code>==短语==</code>；列表用 <code>-</code>；不输出解释、寒暄或代码围栏。</li>
+<li>输出进入新建笔记，而不是直接覆盖现有内容或直接出题；人始终在环里。</li>
+</ul>
+<h3 id="什么时候不用-ai">6.4 什么时候不用 AI</h3>
+<ul>
+<li>10 题闭环、判分、间隔重复、XP 全部本地确定性计算，不调用模型；</li>
+<li>题目的稳定性和可解释性比“每次都生成一点新花样”更重要；</li>
+<li>模型只在“把非结构化材料整理成结构化笔记”这一步发挥最大价值。</li>
+</ul>
+<hr />
+<h2 id="信息架构与界面">7. 信息架构与界面</h2>
+<h3 id="导航">7.1 导航</h3>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>主导航</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 极速</td>
+<td>今日极速 / 笔记 / 错题 / 数据</td>
+<td>顶栏横向，低干扰</td>
+</tr>
+<tr>
+<td>B 海马</td>
+<td>今天 / 学习路径 / 笔记工坊 / 错题本 / 我的</td>
+<td>桌面侧栏 + 移动端底栏</td>
+</tr>
+<tr>
+<td>C 工作室</td>
+<td>笔记工作台</td>
+<td>左：笔记列表；中：笔记/批注/编辑；右：照片导入</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="答题页布局">7.2 答题页布局</h3>
+<ul>
+<li>顶部：关闭按钮、10 个槽位进度圆点、当前轮次与“已拿下 n/10”。</li>
+<li>中间：题型标签、来源（学科 · 笔记/小节）、题目、答案输入区、主按钮。</li>
+<li>反馈：正确 / 再记一遍状态、用户答案与标准答案、XP、错题回锅说明、“继续”按钮。</li>
+<li>结算：本轮答对 n 个、还有 m 个要回流；允许暂时离开，进度保留，下次从首页“继续上一组”。</li>
+<li>完成：全部槽位拿下、首次答对 x/10、用时、XP 明细、通关奖励、庆祝动效、继续下一组。</li>
+</ul>
+<h3 id="视觉语言">7.3 视觉语言</h3>
+<ul>
+<li>主色：墨蓝 <code>#102a43</code>、奶油底 <code>#fffaf0</code>、珊瑚 <code>#ff735e</code>、青绿 <code>#1aa69a</code>、暖黄 <code>#f6c453</code>、紫 <code>#7967e8</code>、天蓝 <code>#d9f1ff</code>；游戏版另用青柠 <code>#b8e55c</code> 等暖亮辅助色。</li>
+<li>字体：系统中文字体（微软雅黑 / 苹方 / Noto Sans SC 回退）；数字与标签用较粗的无衬线字。无外部字体/CDN 请求。</li>
+<li>组件：圆角卡片、墨蓝描边、轻微硬阴影；按钮按下有位移反馈（游戏版更明显）；卡片装饰采用点阵、斜贴纸和手绘线。</li>
+<li>原创小海马 SVG 吉祥物（记忆的海马体梗）作为游戏版与通关页的情绪反馈；极速版弱化。</li>
+<li>可访问性：焦点可见、按钮 ≥44px、正文对比度 ≥4.5:1、状态不只靠颜色（同时有图标/文案）、支持 <code>prefers-reduced-motion</code> 与手动“减少动态效果”、音效可关闭、所有输入可键盘操作。</li>
+</ul>
+<h3 id="文案原则">7.4 文案原则</h3>
+<ul>
+<li>说人话，不制造焦虑：“还差 4 个要再腌一遍”，而不是“你太差了”。</li>
+<li>不用“AI 精准命中考点”之类不可验证的承诺。</li>
+<li>对不确定的地方明确标注：示例笔记、本地识别、自评、AI 结果需校对。</li>
+</ul>
+<hr />
+<h2 id="技术架构">8. 技术架构</h2>
+<h3 id="总体结构">8.1 总体结构</h3>
+<pre><code class="language-text">浏览器（三个入口与 /majors/ 独立 HTML，共享 base.css 与 core 模块）
+  ├─ 纯函数核心（ES Modules，浏览器与 Node 测试共同 import）
+  │    ├─ utils.js     日期、转义、归一化、格式化
+  │    ├─ compiler.js  笔记 → 知识原子/变式
+  │    ├─ engine.js    组卷、10 题状态机、判分、间隔、XP
+  │    ├─ seed.js      三篇示例笔记与初始演示进度
+  │    ├─ majors.js    8 专业 × 16 科范围、按需载入笔记、范围过滤
+  │    └─ store.js     localStorage 读写、初始状态、备份导入导出
+  ├─ /majors/ majors.js + majors.css   专业 / 科目范围选择
+  ├─ /lite/   lite.js + lite.css       纯享刷题
+  ├─ /game/   game.js + game.css       海马冲刺营
+  ├─ /studio/ studio.js + studio.css   笔记工作站（编辑、批注、拍照）
+  ├─ 共用 ui.js（弹窗、Toast、焦点工具）与 landing.js
+  └─ 本地服务 server/server.mjs（Node 内置模块，无依赖）
+       ├─ 静态资源：public/ 与 /docs/ 静态文档
+       ├─ server/ai.mjs：/api/ai/*（可选 OpenAI 兼容总结 + Windows OCR 调度）
+       └─ Windows OCR：子进程调用 scripts/win-ocr.ps1
+</code></pre>
+<p><strong>技术选型：零外部依赖</strong>。仅用 Node.js 内置 <code>http/fs/path/child_process</code> 与浏览器原生 ES Modules、Canvas、Pointer Events、Web Audio、localStorage。理由：</p>
+<ul>
+<li>期末周工具应当解压/克隆即可运行，<code>npm install</code> 失败或网络受限时也能用；</li>
+<li>核心逻辑小且需要可解释、可测试，不需要框架；</li>
+<li>前端不需要构建步骤，代码即产物，便于课程项目展示和继续修改。</li>
+</ul>
+<h3 id="目录">8.2 目录</h3>
+<pre><code class="language-text">beiduofen/
+  package.json / README.md / .env.example
+  server/
+    server.mjs        静态服务 + API 路由
+    ai.mjs            OCR、AI、本地草稿整理
+  public/
+    index.html        方案选择入口
+    favicon.svg、assets/hippo.svg
+    majors/index.html、lite/index.html、game/index.html、studio/index.html
+    css/{base,landing,majors,lite,game,studio,docs}.css
+    js/core/{utils,compiler,engine,seed,majors,store}.js
+    js/{landing,majors,lite,game,studio,ui}.js
+    docs/index.html、docs/开发文档.md   （由构建脚本生成）
+  scripts/
+    win-ocr.ps1
+    make_ocr_probe.py
+    build_docs.py      Markdown → 静态文档站（可选，Python + markdown）
+    run-e2e.mjs        启动/复用本机服务并依次运行浏览器端到端
+    start.mjs          一键启动并打开系统浏览器（start.bat 调用）
+  start.bat            Windows 双击启动入口
+  docs/
+    开发文档.md        源文档
+    验收报告.md        QA 结论与复现命令
+  tests/
+    core.test.mjs      node:test
+    ai-server.test.mjs node:test
+    ocr-probe.png
+  qa/
+    test_*_e2e.py      Playwright 浏览器端到端
+    probe_*.py         截图与响应式探针
+</code></pre>
+<h3 id="本地数据模型-localstorage-键-beiduofen-v1">8.3 本地数据模型（localStorage 键：<code>beiduofen:v1</code>）</h3>
+<pre><code class="language-json">{
+  &quot;schema&quot;: 1,
+  &quot;notes&quot;: [
+    { &quot;id&quot;: &quot;seed_note_1&quot;, &quot;title&quot;: &quot;传播学：议程设置&quot;, &quot;subject&quot;: &quot;传播学&quot;,
+      &quot;color&quot;: &quot;coral&quot;, &quot;content&quot;: &quot;## 核心定义\n**议程设置**：… ==大众传媒== …&quot;,
+      &quot;ink&quot;: [ { &quot;tool&quot;: &quot;highlighter&quot;, &quot;color&quot;: &quot;#ffd85a&quot;, &quot;width&quot;: 22,
+                 &quot;points&quot;: [[0.1, 0.2, 0.5]] } ],
+      &quot;createdAt&quot;: 0, &quot;updatedAt&quot;: 0 }
+  ],
+  &quot;progress&quot;: {
+    &quot;atom_xxx&quot;: { &quot;box&quot;: 2, &quot;dueAt&quot;: 0, &quot;reps&quot;: 3,
+                  &quot;wrongCount&quot;: 1, &quot;lastReviewedAt&quot;: 0, &quot;lastWrongAt&quot;: 0 }
+  },
+  &quot;sessions&quot;: [],
+  &quot;activeSession&quot;: null,
+  &quot;history&quot;: { &quot;2026-12-21&quot;: 45, &quot;2026-12-22&quot;: 20 },
+  &quot;daily&quot;: { &quot;date&quot;: &quot;2026-12-22&quot;, &quot;xp&quot;: 20, &quot;goal&quot;: 30, &quot;groupsCompleted&quot;: 0, &quot;retryCleared&quot;: 1 },
+  &quot;user&quot;: { &quot;name&quot;: &quot;同学&quot;, &quot;xp&quot;: 640, &quot;streak&quot;: 4, &quot;bestStreak&quot;: 7, &quot;lastGoalDate&quot;: &quot;2026-12-21&quot;,
+            &quot;totalCompleted&quot;: 4, &quot;perfectGroups&quot;: 1, &quot;retryClearedTotal&quot;: 12 },
+  &quot;settings&quot;: { &quot;sound&quot;: true, &quot;reduceMotion&quot;: false },
+  &quot;profile&quot;: { &quot;majorId&quot;: &quot;cs&quot;, &quot;subjects&quot;: [&quot;数据结构&quot;, &quot;计算机网络&quot;] },
+  &quot;majorsLoaded&quot;: [&quot;cs&quot;],
+  &quot;seq&quot;: { &quot;note&quot;: 10, &quot;session&quot;: 1 },
+  &quot;seededAt&quot;: 0
+}
+</code></pre>
+<p>说明：上例为初始演示档案的节选（毫秒时间戳为示意值）；<code>activeSession</code> 保存整组状态，刷新后可继续；<code>sessions</code> 仅存摘要；笔记 <code>ink</code> 存矢量笔迹；<code>progress</code> 以原子 ID 为键。<code>profile.majorId</code> 为 <code>null</code> 表示未设范围，<code>profile.subjects</code> 是已勾选科目名；<code>majorsLoaded</code> 记录已按需载入的方向（取消勾选/换范围不删笔记）。日期字符串使用本地日期 <code>YYYY-MM-DD</code>。</p>
+<h3 id="引擎接口-public-js-core-engine-js">8.4 引擎接口（<code>public/js/core/engine.js</code>）</h3>
+<pre><code class="language-js">export const SESSION_SIZE = 10, DAILY_GOAL_XP = 30;
+export const XP_FIRST_TRY = 10, XP_RETRY = 6, XP_COMPLETE = 20, XP_PERFECT = 10;
+
+export function buildAtomCatalog(notes);
+export function selectSessionAtoms({ state, catalog, noteIds, mode, limit, now });
+export function createSession({ state, catalog, noteIds, mode, limit, now, id, title });
+export function getCurrentQuestion(session, catalog);
+export function getSessionProgress(session);
+export function submitAnswer(session, catalog, response, state, now);       // 判分、计 XP、进反馈
+export function advanceAfterFeedback(session, catalog, state, now);        // 下一题 / 本轮结算 / 通关
+export function startRetryRound(session, catalog, now);                    // 仅用本轮错题开新一轮
+export function archiveCompletedSession(state, session);                  // 归档摘要、清 activeSession
+export function abandonSession(state);
+export function getLevelInfo(xp);
+export function getDailyQuests(state);
+export function getWeekActivity(state, now);
+export function getAchievements(state);
+</code></pre>
+<p>所有改变状态的函数都检查当前 <code>phase</code>：<code>question</code> 才允许 <code>submitAnswer</code>，<code>feedback</code> 才允许 <code>advanceAfterFeedback</code>，<code>round_complete</code> 才允许 <code>startRetryRound</code>；完成奖励（通关 20 XP + 全对 10 XP）只在进入 <code>complete</code> 的那次调用发放。归档只保存摘要，不会重复发 XP。</p>
+<p>专业范围核心在 <code>public/js/core/majors.js</code>：<code>MAJORS</code>（8 方向 × 2 科 × <code>noteId</code>）、<code>MAJOR_NOTE_BLUEPRINTS</code>（13 篇新笔记正文）、<code>normalizeProfile</code> / <code>normalizeMajorsLoaded</code>（旧数据补默认值）、<code>hasActiveScope(state)</code>、<code>scopedNotes(state)</code>、<code>scopeLabel(state)</code>、<code>ensureMajorLoaded(state, majorId, now)</code>、<code>setScope(state, { majorId, subjects }, now)</code> 与 <code>clearScope(state)</code>。<code>setScope</code> 返回 <code>{ profile, addedNoteIds, droppedSession, archivedSession }</code>：若活动题组包含新范围外的笔记，未完成题组被放下（<code>activeSession = null</code>），已通关但尚未收下的题组先自动归档；范围内的题组会继续保留。状态格式延续 <code>schema: 1</code>，新字段通过 <code>normalizeState</code> 的默认值向后兼容。</p>
+<h3 id="性能与容量">8.5 性能与容量</h3>
+<ul>
+<li>断言：核心纯函数单次组卷/判分 &lt; 5 ms（30~200 原子典型数据）。</li>
+<li>localStorage 典型占用：三篇笔记 + 进度 &lt; 100 KB；每 100 个矢量批注点约 1~3 KB。</li>
+<li>首次加载资源总量目标 &lt; 300 KB（不含中文字体，因为不使用外部字体）。无第三方请求。</li>
+<li>三个入口是独立的原生 DOM 页面，无前端构建步骤，按视图局部重绘；答题输入不触发整页重绘。批注 Canvas 用 <code>ResizeObserver</code> 随容器重绘，DPR 上限 2（<code>Math.min(2, window.devicePixelRatio || 1)</code>）。</li>
+</ul>
+<h3 id="安全与隐私">8.6 安全与隐私</h3>
+<ul>
+<li>默认绑定 <code>127.0.0.1</code>，无登录，不做遥测，无外部统计。</li>
+<li>用户输入一律先 <code>escapeHtml</code>，再做 Markdown-lite 替换；不把笔记当 HTML 执行。</li>
+<li>API Key 只在服务端环境变量中；浏览器只调用本机 <code>/api/ai/*</code>，不知道 Key。</li>
+<li>导入备份做基本结构校验；不安全的 data URL 类型被拒绝；静态文件访问限制在 <code>public/</code> 内，阻断 <code>..</code> 路径穿越。</li>
+<li>清除数据的入口（重置示例、导入覆盖）都要求用户确认。</li>
+</ul>
+<hr />
+<h2 id="验收与测试">9. 验收与测试</h2>
+<h3 id="p0-验收清单">9.1 P0 验收清单</h3>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>验收项</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>10 题组卷</td>
+<td>不设范围时默认组正好 10 个互不重复的 <code>atomId</code>、三科均有覆盖；设范围后全部 <code>atomId</code> 属于允许的科目（不足 10 个按实际数量）</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>自动判分</td>
+<td>填空正确答案通过；拼写/全半角/上下标可宽容；错误答案判错</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>错题回流</td>
+<td>首轮错误槽位只出现在下一轮；该轮只包含这些槽位</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>变式重考</td>
+<td>同一槽位回流优先使用未在该组出现过的问法</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>全对通关</td>
+<td>所有槽位 cleared 前不进入 complete；进入时只发一次通关奖励</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>刷新恢复</td>
+<td>答题中刷新页面后仍在当前题，已得 XP/进度不丢不重</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>笔记闭环</td>
+<td>新建/编辑笔记保存后生成原子，可以立刻开刷</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>电子笔</td>
+<td>选中荧光笔/细笔/橡皮后能在笔记上画出笔迹；撤销/清空生效；刷新后仍在</td>
+</tr>
+<tr>
+<td>A9</td>
+<td>照片识别</td>
+<td>上传含中文的图片能返回文字并创建新笔记；错误时有可读提示且不丢失现有笔记</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>游戏化</td>
+<td>达标触发 XP/连胜更新；答对/通关反馈、音效开关与减少动态效果生效</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>响应式</td>
+<td>1440px 桌面与 390px 手机宽度均无横向溢出、主要按钮可点</td>
+</tr>
+<tr>
+<td>A12</td>
+<td>无外部依赖</td>
+<td>在无网络、未执行 <code>npm install</code> 的机器上 <code>npm start</code> 可启动</td>
+</tr>
+<tr>
+<td>A13</td>
+<td>专业范围</td>
+<td><code>/majors/</code> 选方向与科目后，三端的范围条一致；游戏 / 极速只抽范围内原子；切范围确认、刷新持久、清范围回全部；390px 下无横向溢出</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="测试层次">9.2 测试层次</h3>
+<ol>
+<li><strong>核心单元测试</strong>（<code>tests/core.test.mjs</code>，Node 内置 <code>node:test</code>）：编译器、归一化判分、组卷均衡、状态机全路径、XP/连胜、刷新恢复（序列化往返）、存储初始化与导入导出。</li>
+<li><strong>服务集成测试</strong>（<code>tests/ai-server.test.mjs</code>）：启动临时端口，覆盖健康检查、静态路由、非法请求、本地 OCR/PowerShell 错误降级、模拟 AI 响应（本地 stub server 或注入 fetch）。</li>
+<li><strong>浏览器端到端</strong>（<code>qa/test_*.py</code>，Python Playwright + 本机 Chrome 无头）：<code>test_game_e2e.py</code> 跑“答错 → 换问法回流 → 全部清空 → 归档”；<code>test_studio_e2e.py</code> 跑批注持久化、编辑/新建、本地文字整理、真实 Windows OCR、删除与开刷；<code>test_lite_e2e.py</code> 跑极速闭环；<code>test_scope_e2e.py</code> 跑专业范围在三端的联动、切换确认、刷新持久与 390px 手机检查。检查 DOM、localStorage 与无 console/pageerror，截图归档在 <code>qa/</code>。</li>
+<li><strong>响应式与截图探针</strong>：<code>qa/probe_game.py</code>、<code>qa/probe_game_mobile.py</code>、<code>qa/probe_studio.py</code>、<code>qa/probe_studio_mobile.py</code>；覆盖 1440 桌面、768 平板与 390 手机，检查横向溢出并归档截图。</li>
+<li><strong>手工检查</strong>（可选）：真实触控笔压力、IME 输入与键盘焦点走查。</li>
+</ol>
+<p>具体执行命令与结果见 <code>docs/验收报告.md</code>。</p>
+<h3 id="性能与可访问性验收">9.3 性能与可访问性验收</h3>
+<ul>
+<li>Lighthouse 类检查不作为本次硬门槛；但做到：语义化 <code>button</code>/<code>label</code>/<code>main</code>、<code>aria-live</code> 反馈区域、<code>aria-current</code> 导航、<code>lang="zh-CN"</code>。</li>
+<li><code>prefers-reduced-motion: reduce</code> 时关闭庆祝动画与浮动动画；音效开关可独立控制。</li>
+<li>交互控件键盘可达，焦点环清晰；答题输入框自动聚焦但不强制夺走返回键。</li>
+</ul>
+<hr />
+<h2 id="版本路线图">10. 版本路线图</h2>
+<h3 id="v1-0-本次可运行原型">v1.0 · 本次可运行原型</h3>
+<ul>
+<li>[x] 三套入口与共享核心、10 题闭环、错题变式回流；</li>
+<li>[x] 专业范围 <code>/majors/</code>：8 个专业方向、16 门科目、13 篇按需载入笔记（91 个新原子），三端共享范围与移动端适配；</li>
+<li>[x] 3 篇示例笔记（传播学 / 生理学 / 管理学）与初始演示进度；</li>
+<li>[x] 笔记新建/编辑、自动生成知识原子；</li>
+<li>[x] 电子笔批注（荧光笔、细笔、橡皮、撤销、清空、压感）；</li>
+<li>[x] 简化间隔重复、XP、每日任务、连胜、错题本、成就；</li>
+<li>[x] Windows 离线 OCR + 本地草稿整理；可选 OpenAI 兼容 AI 总结接口；</li>
+<li>[x] localStorage 持久化、刷新恢复、JSON 备份导出/导入；</li>
+<li>[x] 开发文档、验收报告与测试。</li>
+</ul>
+<h3 id="v1-1-真实使用加固-1-2-周">v1.1 · 真实使用加固（1~2 周）</h3>
+<ul>
+<li>笔记修改后的原子 ID 迁移：按标题/块指纹保留历史进度；</li>
+<li>批注锚定到内容块（滚动、响应式换行后仍贴合文字）；</li>
+<li>图片旋转/裁剪/多页排序，批量 OCR 去重与纠错；</li>
+<li>文本/视觉模型生成更高质量的问法与同义答案，允许用户确认后再替换本地题；</li>
+<li>题库数量与难度档位（基础 / 变式 / 综合），按首轮正确率自动调节抽样权重。</li>
+</ul>
+<h3 id="v1-2-多端与复习计划-2-4-周">v1.2 · 多端与复习计划（2~4 周）</h3>
+<ul>
+<li>账号与端到端加密同步（WebCrypto，客户端加密后上云）；</li>
+<li>PWA 离线安装、导出 PDF/Anki、系统通知复习提醒；</li>
+<li>按考试时间的“复习计划表”：自动把到期点压缩/拉平到考试日前；</li>
+<li>平板触控笔优化、手掌误触、压感曲线与套索橡皮。</li>
+</ul>
+<h3 id="v2-0-自适应与班级">v2.0 · 自适应与班级</h3>
+<ul>
+<li>可选 FSRS 调度参数；按“保留率”动态调整间隔；</li>
+<li>班级/学习小组的匿名周榜与共享笔记（需权限模型与举报机制）；</li>
+<li>教师端生成范围与错题热力图，学生端只看到自己的数据。</li>
+</ul>
+<hr />
+<h2 id="风险与对策">11. 风险与对策</h2>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>影响</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCR 错误或公式/化学式识别差</td>
+<td>错误笔记被拿去出题</td>
+<td>识别结果先进“可编辑草稿”，显示“需校对”；保留原文字，不直接开刷；用户可手改</td>
+</tr>
+<tr>
+<td>本地规则生成的问题机械、语义不自然</td>
+<td>体验差</td>
+<td>示例按理想笔记规范编写；提供语法提示与 warning；长文本语义总结和同义判分交给可选的未来 AI 模块；不夸大本地生成能力</td>
+</tr>
+<tr>
+<td>AI 幻觉补充了原文没有的内容</td>
+<td>背错知识</td>
+<td>提示词限制“只用输入中已有事实”；生成结果不直接进入题库；要求用户校对；AI 可彻底关闭</td>
+</tr>
+<tr>
+<td>“好玩”盖过学习目的</td>
+<td>分心、为 XP 刷简单题</td>
+<td>无排行榜压力、无体力/断签惩罚；XP 以首次答对为主；核心动作始终是回忆答案；可切到极速模式</td>
+</tr>
+<tr>
+<td>用户误以为自评 = 系统判分</td>
+<td>误判会了</td>
+<td>文案明确“关键词只做提醒，最终由你判断”；鼓励诚实自评；错题重测会再次出现</td>
+</tr>
+<tr>
+<td>localStorage 被清理 / 设备丢失</td>
+<td>数据丢失</td>
+<td>导出 JSON 备份；界面提示数据在本机；后续版本端到端加密同步</td>
+</tr>
+<tr>
+<td>批注因正文改动/窗口变化错位</td>
+<td>标记指错重点</td>
+<td>文档明确限制；v1.1 改为按内容块锚定</td>
+</tr>
+<tr>
+<td>大图片导致请求过慢/内存压力</td>
+<td>卡顿</td>
+<td>客户端限制 6 张 × 6 MB；服务端设请求体硬上限与超时、提示压缩图片并清理临时文件</td>
+</tr>
+<tr>
+<td>默认监听 0.0.0.0 暴露 API</td>
+<td>未授权调用</td>
+<td>默认只监听 127.0.0.1；本机服务无凭据，警告不要直接暴露公网；如需局域网访问应加访问令牌</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="运行与维护">12. 运行与维护</h2>
+<h3 id="启动">12.1 启动</h3>
+<p>环境要求：Node.js ≥ 20（本机验证用 v26），Windows 10/11 可选内置 OCR；现代浏览器 Chrome / Edge / Safari / Firefox。</p>
+<pre><code class="language-powershell">cd beiduofen
+npm start
+# 打开 http://127.0.0.1:4173/
+npm run build:docs        # 可选：改完 Markdown 后重建文档站（需 Python 3 + markdown 包）
+</code></pre>
+<p>运行应用不需要 <code>npm install</code>（无第三方依赖）。改文档站是唯一可选的 Python 工具步骤：<code>python -m pip install markdown</code>；生成的 <code>public/docs/</code> 已随项目提供，日常启动不需要它。可用环境变量或 <code>.env</code> 覆盖：<code>PORT</code>（默认 4173）、<code>HOST</code>（默认 127.0.0.1）、<code>AI_BASE_URL</code>、<code>AI_API_KEY</code>、<code>AI_TEXT_MODEL</code>、<code>AI_VISION_MODEL</code>、<code>AI_TIMEOUT_MS</code>（见 <code>.env.example</code>）。</p>
+<p>Windows 用户也可以直接双击项目根目录的 <code>start.bat</code>：它会调用 <code>scripts/start.mjs</code>，启动同一本地服务并打开系统浏览器。自动打开浏览器只是便利项；命令行窗口里始终会打印可手动复制的地址。</p>
+<h3 id="入口">12.2 入口</h3>
+<ul>
+<li><code>/</code> 方案选择与产品说明</li>
+<li><code>/game/</code> 海马冲刺营（推荐）</li>
+<li><code>/lite/</code> 极速模式</li>
+<li><code>/studio/</code> AI 笔记工作台</li>
+<li><code>/majors/</code> 专业 / 科目范围（8 个方向 × 2 门科目）</li>
+<li><code>/docs/</code> 本文件的可读版本（<code>npm run build:docs</code> 由 <code>docs/开发文档.md</code> 生成）</li>
+</ul>
+<h3 id="测试">12.3 测试</h3>
+<pre><code class="language-powershell">npm test                 # 核心 + 服务测试（node --test）
+npm run test:e2e         # 可选：真实 Chrome + Playwright 的浏览器端到端（需 python + playwright；脚本会自动起停本机 4173 服务）
+</code></pre>
+<h3 id="数据说明">12.4 数据说明</h3>
+<p>三篇示例笔记用于演示方法，不是官方考点；第一次打开会写入演示进度，可在“我的 → 重置示例数据”恢复初始档案，或“导出备份”后导入到另一台机器。考试请以任课教师要求与教材为准。</p>
+<hr />
+<h2 id="附录-a-原始需求-设计映射">附录 A：原始需求 → 设计映射</h2>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>用户原话/要求</th>
+<th>落地设计</th>
+<th>可运行位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“把书拷到 U 盘里插到大脑上复制粘贴”</td>
+<td>当作产品梗：首页与文案的趣味表达；“重点.pdf → 脑子”插画；真正的机制是提取练习闭环，不宣称脑机接口</td>
+<td>落地页、全局文案</td>
+</tr>
+<tr>
+<td>“扫描照片，总结笔记”</td>
+<td>Studio 工作台：上传图片 → Windows 本地 OCR / 可选 AI 视觉总结 → 新建可编辑笔记</td>
+<td><code>/studio/</code></td>
+</tr>
+<tr>
+<td>“可以修改笔记”</td>
+<td>笔记编辑器，保存即重新编译考点</td>
+<td><code>/studio/</code>（学习路径与首页的「笔记工坊」直达）</td>
+</tr>
+<tr>
+<td>“用电子笔画一些重点，做一些标记”</td>
+<td>Canvas 批注：荧光笔 / 细笔 / 橡皮 / 撤销 / 清空，支持压感，矢量保存</td>
+<td><code>/studio/</code> 笔记阅读区</td>
+</tr>
+<tr>
+<td>“根据笔记内容生成问答题或者填空题”</td>
+<td>编译器把定义、关键词、列表变成简答/填空变式</td>
+<td>保存笔记后自动完成</td>
+</tr>
+<tr>
+<td>“以 10 道题为一组”</td>
+<td>10 个知识槽位；不足时明确显示实际数量</td>
+<td>答题页顶部进度圆点</td>
+</tr>
+<tr>
+<td>“做完一遍后，再从错误的题目当中再出题”</td>
+<td>每轮结束只回流未 cleared 槽位；同原子换问法</td>
+<td><code>round_complete → retry</code></td>
+</tr>
+<tr>
+<td>“直到这十个题都正确”</td>
+<td>全 cleared 才 complete；完成页 10/10</td>
+<td>通关页</td>
+</tr>
+<tr>
+<td>“复习答题环节比较重要、复杂”</td>
+<td>状态机、变式生成、判分、调度、持久化、测试都围绕此展开</td>
+<td><code>engine.js</code> / 测试</td>
+</tr>
+<tr>
+<td>“有趣一些，仿照多邻国”</td>
+<td>海马冲刺营：XP、连胜、每日任务、学习路径、海马同学、音效与庆祝动效；极速版可关掉</td>
+<td><code>/game/</code></td>
+</tr>
+<tr>
+<td>“只背期末要考的科目”</td>
+<td><code>/majors/</code>：8 个专业方向、16 门科目；三端共享范围、按需载入笔记、切范围确认且不丢 XP / 笔记</td>
+<td><code>/majors/</code> 与三端范围条</td>
+</tr>
+<tr>
+<td>“先提交一个开发文档，再给几个可以运行的方案”</td>
+<td>本文档 + 三个入口 + 验收报告</td>
+<td><code>/docs/</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="附录-b-术语表">附录 B：术语表</h2>
+<div class="doc-table-wrap"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知识原子（Atom）</td>
+<td>一个可独立提问的知识点，带标题、来源和多个问法</td>
+</tr>
+<tr>
+<td>问法 / 变式（Variant）</td>
+<td>同一原子的某个填空题或简答题投影</td>
+</tr>
+<tr>
+<td>槽位（Slot）</td>
+<td>一组中代表某个知识原子的固定位置；答对后 cleared，否则回流</td>
+</tr>
+<tr>
+<td>错题回流（Retry round）</td>
+<td>第一轮结束后，只重考错误槽位的下一轮</td>
+</tr>
+<tr>
+<td>错题狙击</td>
+<td>从错题本中的未消灭原子发起一组复习</td>
+</tr>
+<tr>
+<td>盒（Box）</td>
+<td>简化间隔重复的 0~6 级</td>
+</tr>
+<tr>
+<td>首次答对</td>
+<td>该槽位在该组中第一次作答即正确；回流答对不算晋升</td>
+</tr>
+<tr>
+<td>周脑力</td>
+<td>最近 7 个本地日期的 XP 柱状图，仅为自我对比，不做社交排名</td>
+</tr>
+<tr>
+<td>专业范围（Scope）</td>
+<td><code>profile.majorId + profile.subjects</code>：限定三个学习台显示和出题的科目集合；自建的非预设学科笔记始终保留</td>
+</tr>
+</tbody>
+</table></div>
+      </article>
+      <footer class="doc-paper-foot">
+        <a class="doc-back" href="/">← 返回方案首页</a>
+        <span>背多分 v1.0 · 本地优先 · 无遥测</span>
+      </footer>
+    </main>
+  </div>
+
+  <footer class="doc-site-foot">
+    <span>背多分 · 把「看过」变成「真的会了」</span>
+    <span><a href="/docs/">开发文档</a> · <a href="/docs/acceptance.html">验收报告</a> · <a href="/api/health">服务状态</a></span>
+  </footer>
+</body>
+</html>

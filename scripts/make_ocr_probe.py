@@ -1,0 +1,11 @@
+﻿from PIL import Image, ImageDraw, ImageFont
+img = Image.new("RGB", (1100, 520), "#fffdf7")
+d = ImageDraw.Draw(img)
+f1 = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 44)
+f2 = ImageFont.truetype(r"C:\Windows\Fonts\msyh.ttc", 28)
+d.text((50, 36), "传播学 · 议程设置理论", font=f1, fill="#1B2540")
+d.text((50, 128), "议程设置理论：大众传媒通过反复报道和突出某些议题，", font=f2, fill="#1B2540")
+d.text((50, 180), "影响公众对议题重要性的认知。", font=f2, fill="#1B2540")
+d.text((50, 252), "三个层次：认知层面、显著性层面、属性层面。", font=f2, fill="#1B2540")
+d.text((50, 324), "属性议程设置：媒介通过报道角度和框架影响公众的理解。", font=f2, fill="#1B2540")
+img.save(r"tests/ocr-probe.png")

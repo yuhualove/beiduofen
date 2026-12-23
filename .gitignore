@@ -1,0 +1,14 @@
+# local secrets — never commit API keys
+.env
+.env.local
+
+# dependencies / caches (this project has no npm dependencies)
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+*.log

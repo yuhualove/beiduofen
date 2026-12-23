@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="hippo-title hippo-desc">
+  <title id="hippo-title">小海马冲冲</title>
+  <desc id="hippo-desc">一只金色的小海马，戴着薄荷色小围巾，尾巴卷成一圈，正在朝你眨眼。</desc>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe292"/>
+      <stop offset="1" stop-color="#ffc34c"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67d9c7"/>
+      <stop offset="1" stop-color="#1aa69a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="0" flood-color="#102a43" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- tail: a chunky spiral -->
+  <path d="M310 260 C 360 300 360 375 306 414 C 262 446 197 436 169 396 C 144 359 162 309 207 300 C 242 293 270 318 268 349 C 266 373 247 389 226 384 C 208 380 199 365 204 349"
+        fill="none" stroke="url(#body)" stroke-width="44" stroke-linecap="round" filter="url(#shadow)"/>
+  <path d="M330 310 C 343 340 341 378 319 401 M 253 319 C 262 341 258 362 246 375"
+        fill="none" stroke="#f2a83a" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- back fin -->
+  <path d="M372 205 C 433 190 454 229 439 262 C 426 290 397 288 381 272 C 404 270 410 246 372 237 Z"
+        fill="url(#fin)" stroke="#102a43" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M395 222 C 418 223 423 243 411 260" fill="none" stroke="#8de8da" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- body -->
+  <path d="M292 108 C 213 116 177 195 206 265 C 229 321 295 349 339 317 C 381 286 390 196 362 143 C 346 112 320 105 292 108 Z"
+        fill="url(#body)" stroke="#102a43" stroke-width="8" filter="url(#shadow)"/>
+  <path d="M244 214 C 276 227 325 220 357 198 M 228 252 C 266 272 326 267 368 240 M 236 290 C 268 311 312 312 345 291"
+        fill="none" stroke="#f2a83a" stroke-width="9" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- scarf -->
+  <path d="M221 265 C 255 284 318 281 360 255 C 369 270 366 288 351 301 C 308 322 253 319 219 294 C 213 284 213 273 221 265 Z"
+        fill="url(#fin)" stroke="#102a43" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M337 292 C 348 319 347 342 332 362 C 356 362 379 349 385 326 C 381 309 362 297 337 292 Z"
+        fill="#67d9c7" stroke="#102a43" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M350 320 L 367 330 M 344 337 L 358 347" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- head + snout -->
+  <path d="M251 98 C 221 95 186 105 152 135 C 128 157 100 157 78 158" fill="none" stroke="#102a43" stroke-width="78" stroke-linecap="round"/>
+  <path d="M251 98 C 221 95 186 105 152 135 C 128 157 100 157 78 158" fill="none" stroke="url(#body)" stroke-width="64" stroke-linecap="round"/>
+  <circle cx="297" cy="132" r="70" fill="url(#body)" stroke="#102a43" stroke-width="8"/>
+  <!-- overlap the face/head join -->
+  <path d="M240 88 C 268 76 322 83 344 113" fill="none" stroke="#102a43" stroke-width="8" stroke-linecap="round"/>
+  <path d="M248 104 C 274 96 306 102 325 118" fill="none" stroke="#ffe292" stroke-width="8" stroke-linecap="round" opacity="0.64"/>
+
+  <!-- nostril & smile -->
+  <ellipse cx="101" cy="145" rx="7" ry="5" fill="#102a43" opacity="0.56"/>
+  <path d="M91 180 C 118 194 144 192 164 176" fill="none" stroke="#102a43" stroke-width="7" stroke-linecap="round"/>
+  <path d="M105 201 C 121 211 141 211 155 202" fill="none" stroke="#f8a744" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- eye: winking -->
+  <ellipse cx="302" cy="124" rx="41" ry="44" fill="#fffaf0" stroke="#102a43" stroke-width="8"/>
+  <circle cx="309" cy="131" r="24" fill="#102a43"/>
+  <circle cx="319" cy="121" r="8" fill="#fffaf0"/>
+  <circle cx="299" cy="143" r="4" fill="#fffaf0" opacity="0.8"/>
+  <path d="M257 91 C 281 77 318 79 342 95" fill="none" stroke="#102a43" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- blush, tiny fin, sparkles -->
+  <ellipse cx="337" cy="180" rx="24" ry="12" fill="#ff7d68" opacity="0.45" transform="rotate(12 337 180)"/>
+  <path d="M173 221 C 152 240 152 266 172 278 C 184 261 185 238 173 221 Z" fill="#67d9c7" stroke="#102a43" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M355 58 L 362 76 L 380 83 L 362 90 L 355 108 L 348 90 L 330 83 L 348 76 Z" fill="#f6c453" stroke="#102a43" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M108 56 L 112 67 L 123 71 L 112 75 L 108 86 L 104 75 L 93 71 L 104 67 Z" fill="#ff735e" opacity="0.9"/>
+  <circle cx="406" cy="130" r="8" fill="#7967e8" opacity="0.75"/>
+  <circle cx="70" cy="272" r="6" fill="#1aa69a" opacity="0.75"/>
+  <path d="M54 91 L 66 87 M 66 100 L 72 110" stroke="#102a43" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+</svg>

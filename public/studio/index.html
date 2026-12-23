@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8eb">
+  <meta name="description" content="背多分笔记工作站：照片识别成笔记，用电子笔圈重点，自动生成可复习的填空与简答。">
+  <title>AI 笔记工作站 · 背多分</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body class="studio-body">
+  <a class="skip-link" href="#studio-app">跳到工作台</a>
+
+  <header class="s-top">
+    <div class="s-top-inner">
+      <a class="s-brand" href="/" aria-label="背多分首页">
+        <img class="s-brand-mark" src="/favicon.svg" alt="">
+        <span class="s-brand-copy">
+          <strong>背多分</strong>
+          <small>笔记工作站</small>
+        </span>
+      </a>
+      <nav class="s-switch" aria-label="切换方案">
+        <a href="/lite/">极速刷题</a>
+        <a href="/game/">海马冲刺营</a>
+        <a href="/studio/" class="is-current" aria-current="page">笔记工作站</a>
+      </nav>
+      <div class="s-top-right">
+        <a class="s-top-link" href="/docs/">开发文档 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="studio-app" class="s-main" tabindex="-1">
+    <header class="s-hero">
+      <div class="s-hero-copy">
+        <p class="s-kicker">NOTE WORKBENCH <span>·</span> 方案 C</p>
+        <h1>把散页，变成能背的题。</h1>
+        <p class="s-hero-lead">拍照识别，改到顺眼；用电子笔圈出重点，保存后自动生成填空与简答。最后，用一组 <strong>10 题</strong>把它焊进脑子里。</p>
+      </div>
+      <ol class="s-hero-steps" aria-label="工作流程">
+        <li><span>01</span><div><strong>收进来</strong><small>拍照 / 贴文字</small></div></li>
+        <li><span>02</span><div><strong>加工它</strong><small>校对 / 圈重点</small></div></li>
+        <li><span>03</span><div><strong>背下来</strong><small>生成 10 题组</small></div></li>
+      </ol>
+    </header>
+
+    <div id="s-scope-mount" class="s-scope-mount"></div>
+
+    <div class="s-workspace">
+      <aside id="s-notes-col" class="s-notes-col" aria-label="我的笔记"></aside>
+
+      <section id="s-desk" class="s-desk" aria-label="笔记工作区" aria-live="off"></section>
+
+      <aside class="s-scan-col" aria-labelledby="s-scan-heading">
+        <section class="s-card s-scan-card">
+          <header class="s-scan-head">
+            <div>
+              <p class="s-mini">FROM PAPER TO MEMORY</p>
+              <h2 id="s-scan-heading">照片 <span aria-hidden="true">→</span> 笔记</h2>
+            </div>
+            <span class="s-provider-badge" id="s-provider-badge">读取配置中…</span>
+          </header>
+          <p class="s-scan-lead">把课本照片拖进来，先识别成可编辑草稿；也可以直接贴一段散笔记。</p>
+
+          <div class="s-dropzone" id="s-dropzone" tabindex="0" role="button" aria-label="选择或拖入照片，支持 PNG、JPG、WebP">
+            <input type="file" id="s-file-input" accept="image/png,image/jpeg,image/webp" multiple hidden>
+            <span class="s-dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
+                <rect x="6" y="10" width="36" height="28" rx="8" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M13 31l7-8 5 5 4-4 6 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="33" cy="19" r="2.6" fill="currentColor"/>
+              </svg>
+            </span>
+            <strong>点这里选照片，或把图片拖进来</strong>
+            <span>PNG / JPG / WebP · 单张 ≤ 6 MB · 每次最多 6 张</span>
+          </div>
+
+          <div class="s-file-list" id="s-file-list" hidden></div>
+
+          <label class="s-field">
+            <span class="s-field-label">笔记标题 <em>可选</em></span>
+            <input id="s-scan-title" type="text" maxlength="80" autocomplete="off" placeholder="例如：传播学 · 第三讲">
+          </label>
+
+          <label class="s-check" id="s-local-wrap">
+            <input type="checkbox" id="s-prefer-local">
+            <span class="s-check-box" aria-hidden="true"></span>
+            <span>只用本机 OCR，不把照片交给 AI</span>
+          </label>
+
+          <div class="s-or" aria-hidden="true"><span>或者，直接贴文字</span></div>
+
+          <label class="s-field">
+            <span class="s-field-label">散笔记 / OCR 原文 <span class="s-field-count" id="s-source-count">0 字</span></span>
+            <textarea id="s-source-text" rows="5" placeholder="把课本摘抄、课堂速记或识别后的原文贴在这里…"></textarea>
+          </label>
+
+          <div class="s-scan-actions">
+            <button class="s-btn s-btn-teal" type="button" id="s-scan-btn"><span class="s-spinner" aria-hidden="true"></span><span class="s-btn-text">识别照片</span></button>
+            <button class="s-btn s-btn-soft" type="button" id="s-summarize-btn"><span class="s-spinner" aria-hidden="true"></span><span class="s-btn-text">整理文字成笔记</span></button>
+          </div>
+
+          <p class="s-scan-live" id="s-scan-live" role="status" aria-live="polite"></p>
+          <div class="s-scan-error" id="s-scan-error" role="alert" hidden></div>
+          <p class="s-scan-note" id="s-scan-note">正在检查本机 OCR 与 AI 配置…</p>
+        </section>
+
+        <section class="s-card s-scan-tips">
+          <h2>它会怎么处理？</h2>
+          <ol class="s-steps">
+            <li>
+              <span>1</span>
+              <div><strong>先识别，不瞎编</strong><p>Windows 本机 OCR 只识别文字并整理格式，不是生成式总结；配置 AI 视觉模型后才会做语义整理。</p></div>
+            </li>
+            <li>
+              <span>2</span>
+              <div><strong>先校对，再开刷</strong><p>识别结果会新建为笔记草稿，并直接打开编辑器。改对标题、学科和正文后再保存。</p></div>
+            </li>
+            <li>
+              <span>3</span>
+              <div><strong>格式越清楚，出题越准</strong><p>一行一个 <code>**术语**：解释</code>，或一组 <code>- 要点：说明</code>，都会被编译成不同的填空题和简答题。</p></div>
+            </li>
+          </ol>
+          <p class="s-scan-privacy"><span aria-hidden="true">●</span> 图片只发给这台电脑上的本地服务；只有当你配置了 AI 且没有勾选“只用本机 OCR”时，图片才会发送给你配置的模型服务。</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="s-foot">
+      <p>背多分 · AI 笔记工作站</p>
+      <p>正文和笔迹只存在这台设备的浏览器里。<a href="/game/#me">备份笔记</a></p>
+    </footer>
+  </main>
+
+  <noscript>
+    <p class="s-noscript">这个工作台需要启用 JavaScript。你也可以先阅读 <a href="/docs/">开发文档</a>。</p>
+  </noscript>
+
+  <script type="module" src="/js/studio.js"></script>
+</body>
+</html>
